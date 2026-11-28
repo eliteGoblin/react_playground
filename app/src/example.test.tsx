@@ -1,7 +1,10 @@
 import { render, screen } from '@testing-library/react';
-import L01 from './lessons/L01';
+import userEvent from '@testing-library/user-event';
+import L04 from './lessons/L04';
 
-test('lesson 1 renders', () => {
-  render(<L01 />);
-  expect(screen.getByText(/lesson 1/i)).toBeInTheDocument();
+test('lesson 4: Add puts a new support in the list', async () => {
+  const user = userEvent.setup();
+  render(<L04 />);
+  await user.click(screen.getByRole('button', { name: 'Add' }));
+  expect(screen.getByText(/Transport/)).toBeInTheDocument();
 });
