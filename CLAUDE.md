@@ -47,3 +47,4 @@ Each `LXX.tsx` holds a `Working` component, a `Broken` component with `// ❌` c
 ## Links
 - ChatGPT study session: https://chatgpt.com/share/6b0b3bb2-ba24-83ec-943e-ff5ccd8b1fdb
 - StackBlitz playground: https://stackblitz.com/edit/vitejs-vite-jmvbyvyj?file=src%2Fassets%2Freact.svg,src%2FApp.css&terminal=dev
+- Amazon resource (saved by user): https://www.amazon.com/dp/B0CVMX363M
