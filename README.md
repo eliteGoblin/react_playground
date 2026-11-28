@@ -1,38 +1,54 @@
 # React Playground
 
-Learn React by doing: 21 hands-on lessons, building up to reviewing React code in an interview.
+Learn React by doing: 21 hands-on lessons that build up to reviewing React code in an interview.
 
-## Start
-1. Open `index.html` in your browser. It's the course: concept, build task, break-it, review drill and check questions for each lesson.
-2. Run the practice app:
-   ```bash
-   cd app
-   npm install
-   npm run dev     # http://localhost:5173, pick a lesson from the dropdown
-   npm test        # Vitest + React Testing Library
-   ```
-3. Write each lesson's code in `app/src/lessons/LXX.tsx`.
+## Setup (once, on any machine)
+```bash
+git clone https://github.com/eliteGoblin/react_playground.git
+cd react_playground/app
+npm install
+```
 
-## Lessons
-| # | Topic | # | Topic |
-|---|---|---|---|
-| 1 | Components and JSX | 12 | useEffect |
-| 2 | Props | 13 | Fetching data |
-| 3 | State (useState) | 14 | Stale closures |
-| 4 | Immutable updates | 15 | useRef |
-| 5 | Events | 16 | Custom hooks |
-| 6 | Lists and key | 17 | Rules of hooks |
-| 7 | Conditional rendering | 18 | Context |
-| 8 | Forms | 19 | Performance |
-| 9 | Re-renders | 20 | Accessibility |
-| 10 | Where state lives | 21 | Testing |
-| 11 | Splitting components | ✓ | Code review checklist |
+## Every study session
+```bash
+# tmux pane 1: the app (leave it running, it auto-reloads when you save)
+cd react_playground/app && npm run dev        # open http://localhost:5173
+
+# tmux pane 2: your editor / Claude Code
+open ../index.html                            # the course, in the browser
+```
+Screen layout: **course on the left, editor in the middle, app in the browser on the right.**
+
+## How to do one lesson (30 to 60 min)
+1. **Learn**: in `index.html`, read the lesson's LEARN box (5 min).
+2. **Pick it**: in the app's dropdown, choose the same lesson number.
+3. **Build**: open `app/src/lessons/LXX.tsx` and **type** the BUILD tasks yourself. Save, then watch the browser update. Don't copy-paste; typing is how it sticks.
+4. **Break it**: do the BREAK IT step and read the error (browser console: Cmd+Opt+J).
+5. **Review drill**: read the buggy code **out loud**, as in the interview. Set a 5-min timer, list every issue, *then* open the answers. Count how many you got.
+6. **Check**: answer the questions without looking. If you can, tick "done" (progress shows in the sidebar).
+7. **Commit**: `git add -A && git commit -m "L03 done" && git push`.
+
+## Working with Claude in this repo
+- `check my L05`: Claude reviews your code like a senior reviewer.
+- `quiz me on lessons 1-8`: rapid-fire questions.
+- `give me a new review drill on useEffect`: fresh buggy code to find issues in.
+- `mock interview`: a 45-min code review mock, scored against the checklist.
+
+## Suggested pace
+| Day | Lessons | Goal |
+|---|---|---|
+| 1 | 1–6 | Write components, props, state, lists without looking |
+| 2 | 7–11 | Forms, re-renders, where state lives |
+| 3 | 12–17 | Hooks: where most interview bugs are |
+| 4 | 18–21 | Context, performance, accessibility, tests |
+| 5 | Checklist + mocks | Redo all review drills out loud, then mock interviews |
 
 ## Layout
 ```
-index.html                 the course
-app/src/App.tsx            lesson picker
-app/src/lessons/L01-L21    your exercise files
-app/src/api/participants.ts  fake API (random delay + errors) for lessons 13-16
-app/public/participants.json real JSON for fetch()
+index.html                    the course (open in browser)
+app/src/App.tsx               lesson picker
+app/src/lessons/L01-L21.tsx   your exercise files
+app/src/api/participants.ts   fake API (random delay + errors) for lessons 13-16
+app/public/participants.json  real JSON for fetch()
+app/src/example.test.tsx      sample test (npm test)
 ```
