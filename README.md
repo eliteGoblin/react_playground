@@ -2,6 +2,10 @@
 
 Learn React by doing: 21 hands-on lessons that build up to reviewing React code in an interview.
 
+## Links
+- ChatGPT session (study notes): https://chatgpt.com/share/6b0b3bb2-ba24-83ec-943e-ff5ccd8b1fdb
+- StackBlitz online playground (no install needed): https://stackblitz.com/edit/vitejs-vite-jmvbyvyj?file=src%2Fassets%2Freact.svg,src%2FApp.css&terminal=dev
+
 ## Setup (once, on any machine)
 ```bash
 git clone https://github.com/eliteGoblin/react_playground.git
