@@ -30,8 +30,8 @@
 ## Progress (update this as lessons are done)
 - [x] Course page with all 21 lessons and the checklist
 - [x] Fast-track lessons **1–4** done (Components/JSX, Props, State, Immutable updates), using the Compare toggle
-- [ ] Fast-track lessons 5–8 (Events, Lists/keys, Conditional rendering, Forms): **next**
-- [ ] Lessons 9–11 (re-renders, where state lives, splitting components)
+- [x] Fast-track lessons **5–8** built (Events, Lists/keys, Conditional rendering, Forms); tests in `app/src/lessons5to8.test.tsx`. review drills not scored yet
+- [ ] Lessons 9–11 (re-renders, where state lives, splitting components): **next**
 - [ ] Lessons 12–17 (hooks: useEffect, fetching, stale closures, useRef, custom hooks, rules of hooks)
 - [ ] Lessons 18–21 (context, performance, accessibility, testing)
 - [ ] Mock interviews: 45-min code review, scored against the checklist
@@ -43,6 +43,9 @@ Each `LXX.tsx` holds a `Working` component, a `Broken` component with `// ❌` c
 - "next": build the next fast-track lessons, update Progress above, push
 - "check my LXX": review their code like a senior reviewer
 - "quiz me on X" / "new review drill on X" / "mock interview"
+
+## Agent self-learning
+Read `.claude/agents/memory/_shared.md` before substantive work, and add short, evidence-backed lessons there afterwards.
 
 ## Links
 - ChatGPT study session: https://chatgpt.com/share/6b0b3bb2-ba24-83ec-943e-ff5ccd8b1fdb

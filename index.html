@@ -357,7 +357,7 @@ function SearchForm({ onSearch }: { onSearch: (q: string) => void }) {
   );
 }</script>
 <details><summary>Answers</summary><ul>
-  <li><code>onClick={setItems(...)}</code> runs during render, causing an infinite re-render loop. Use <code>onClick={() =&gt; ...}</code>.</li>
+  <li><code>onClick={setItems(...)}</code> runs during render, so the rows delete themselves with no click, until the list is empty. (If the setter always sets a <em>new</em> value during its own component's render, React stops with "Too many re-renders".) Use <code>onClick={() =&gt; ...}</code>.</li>
   <li>A clickable <code>&lt;li&gt;</code> can't be reached by keyboard or screen reader. Use a <code>&lt;button&gt;</code> with a clear label ("Delete Ann").</li>
   <li>The list is missing a <code>key</code>.</li>
   <li>The props are untyped.</li>
