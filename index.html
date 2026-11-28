@@ -1,0 +1,1150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>React Playground Course</title>
+<style>
+:root{
+  --bg:#fbfaf7; --panel:#ffffff; --text:#1d1f23; --muted:#5c6370; --line:#e3e1dc;
+  --accent:#2f5bd3; --accent-soft:#e8eefc; --code-bg:#f3f1ec; --ok:#1f7a4a; --warn:#a3470f; --warn-soft:#fbeee4;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#16181c; --panel:#1e2126; --text:#e6e6e3; --muted:#a0a6b0; --line:#30343b;
+    --accent:#8aa8ff; --accent-soft:#232c44; --code-bg:#24272d; --ok:#6fcf97; --warn:#f2a36b; --warn-soft:#3a2a1f;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#16181c; --panel:#1e2126; --text:#e6e6e3; --muted:#a0a6b0; --line:#30343b;
+  --accent:#8aa8ff; --accent-soft:#232c44; --code-bg:#24272d; --ok:#6fcf97; --warn:#f2a36b; --warn-soft:#3a2a1f;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+a{color:var(--accent)}
+.layout{display:grid;grid-template-columns:280px 1fr;min-height:100vh}
+nav{position:sticky;top:0;height:100vh;overflow:auto;border-right:1px solid var(--line);padding:20px 16px;background:var(--panel)}
+nav h1{font-size:18px;margin:0 0 4px}
+nav .sub{color:var(--muted);font-size:13px;margin-bottom:16px}
+nav h2{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:18px 0 6px}
+nav ol{list-style:none;margin:0;padding:0}
+nav li a{display:flex;gap:8px;align-items:center;padding:4px 8px;border-radius:6px;text-decoration:none;color:var(--text);font-size:14px}
+nav li a:hover{background:var(--accent-soft)}
+nav li a .dot{width:9px;height:9px;border-radius:50%;border:1.5px solid var(--muted);flex:none}
+nav li a.done .dot{background:var(--ok);border-color:var(--ok)}
+.progress{font-size:13px;color:var(--muted)}
+main{max-width:860px;padding:32px 40px 120px}
+.lesson{border-top:1px solid var(--line);padding-top:28px;margin-top:36px}
+.lesson h2{margin:0 0 4px;font-size:26px}
+.tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:99px;background:var(--accent-soft);color:var(--accent);margin-bottom:12px}
+h3{font-size:16px;margin:22px 0 6px;display:flex;gap:8px;align-items:center}
+h3 .n{font-size:12px;color:var(--panel);background:var(--text);border-radius:4px;padding:1px 6px}
+pre{background:var(--code-bg);padding:14px 16px;border-radius:8px;overflow-x:auto;font:13.5px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;margin:8px 0}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92em;background:var(--code-bg);padding:1px 5px;border-radius:4px}
+pre code{background:none;padding:0}
+.break{background:var(--warn-soft);border-left:3px solid var(--warn);padding:10px 14px;border-radius:0 8px 8px 0}
+details{border:1px solid var(--line);border-radius:8px;padding:8px 14px;margin:10px 0;background:var(--panel)}
+summary{cursor:pointer;font-weight:600}
+.done-row{margin-top:18px;display:flex;gap:8px;align-items:center;font-weight:600}
+.done-row input{width:18px;height:18px}
+.intro{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px 22px}
+.intro ol{margin:6px 0 0;padding-left:20px}
+@media (max-width:820px){
+  .layout{grid-template-columns:1fr}
+  nav{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line)}
+  main{padding:20px 16px 80px}
+}
+</style>
+</head>
+<body>
+<div class="layout">
+<nav aria-label="Lessons">
+  <h1>React Playground</h1>
+  <div class="sub">Learn React by doing, for the NDIA code-review interview</div>
+  <div class="progress" id="progress">0 / 21 done</div>
+  <div id="toc"></div>
+</nav>
+
+<main>
+<section class="intro" id="start">
+  <h2 style="margin-top:0">How to use this course</h2>
+  <p><strong>Setup (once):</strong></p>
+<script type="text/plain" class="code">cd ~/fsun/devel/react/app
+npm install      # first time only
+npm run dev      # open http://localhost:5173, then pick a lesson from the dropdown
+npm test         # (lesson 21) run tests</script>
+  <p><strong>Every lesson follows the same 5 steps:</strong></p>
+  <ol>
+    <li><strong>Learn</strong>: read the concept (5 min). Compare it to what you know from Node/TS.</li>
+    <li><strong>Build</strong>: type the code yourself in <code>app/src/lessons/LXX.tsx</code> and watch the browser update. Don't copy-paste.</li>
+    <li><strong>Break it</strong>: make the classic mistake on purpose and see what happens.</li>
+    <li><strong>Review drill</strong>: read the buggy code <em>out loud</em> as if it were the interview. Find every issue, then open the answers.</li>
+    <li><strong>Check</strong>: answer the questions without looking. If you can, tick "done".</li>
+  </ol>
+  <p>Stuck? Ask Claude: <em>"check my L05.tsx"</em> or <em>"quiz me on lesson 12"</em>.</p>
+</section>
+
+<!-- ================= FOUNDATION ================= -->
+
+<section class="lesson" id="L01" data-group="Foundation">
+<h2>1. Components and JSX</h2><span class="tag">Foundation</span>
+<h3><span class="n">LEARN</span></h3>
+<ul>
+  <li>A <strong>component is a function that returns JSX</strong> (HTML-like markup). Its name must start with a <strong>Capital letter</strong>; lowercase means "built-in HTML tag".</li>
+  <li>JSX compiles to plain function calls (<code>jsx('h1', ...)</code>). It's JavaScript, so you write <code>className</code> rather than <code>class</code>, and <code>htmlFor</code> rather than <code>for</code>.</li>
+  <li><code>{ }</code> inside JSX holds a JavaScript <em>expression</em> (a value): <code>{name}</code>, <code>{a + b}</code>, <code>{fn()}</code>. Statements such as <code>if</code> or <code>for</code> can't go there.</li>
+  <li>A component returns <strong>one root element</strong>. Use a fragment <code>&lt;&gt;...&lt;/&gt;</code> to group without an extra div.</li>
+  <li>Node analogy: like a template function <code>(data) =&gt; html</code>, except React works out what changed and updates only that part of the page.</li>
+</ul>
+<script type="text/plain" class="code">function Greeting() {
+  return <h1>Hello from NDIA</h1>;
+}
+
+export default function L01() {
+  return (
+    <>
+      <Greeting />
+      <Greeting />
+      <p>Year: {new Date().getFullYear()}</p>
+    </>
+  );
+}</script>
+<h3><span class="n">BUILD</span> in <code>lessons/L01.tsx</code></h3>
+<ol>
+  <li>Create <code>Header</code>, <code>ParticipantCard</code> (hard-code a name and an NDIS number) and <code>Footer</code>.</li>
+  <li>Render <code>ParticipantCard</code> 3 times inside <code>L01</code>.</li>
+  <li>Show a computed value with <code>{ }</code>, for example <code>{2 * 21}</code> or today's date.</li>
+</ol>
+<h3><span class="n">BREAK IT</span></h3>
+<div class="break">Rename <code>ParticipantCard</code> to <code>participantCard</code>. Then return two sibling elements without a fragment. Then use <code>class=</code>. Read each error in the browser console and the terminal.</div>
+<h3><span class="n">REVIEW DRILL</span>: what's wrong?</h3>
+<script type="text/plain" class="code">function userCard() {
+  return (
+    <div class="card">
+      <h2>Participant</h2>
+    </div>
+    <p>Active</p>
+  )
+}</script>
+<details><summary>Answers</summary><ul>
+  <li>The lowercase name <code>userCard</code> makes <code>&lt;userCard/&gt;</code> an unknown HTML tag. Rename it to <code>UserCard</code>.</li>
+  <li><code>class</code> should be <code>className</code>.</li>
+  <li>There are two root elements, which is a syntax error. Wrap them in <code>&lt;&gt;...&lt;/&gt;</code>.</li>
+  <li>Everything is hard-coded, so it isn't reusable. Pass the data in as props (lesson 2).</li>
+</ul></details>
+<h3><span class="n">CHECK</span></h3>
+<ul><li>Why must component names be capitalised?</li><li>What does JSX turn into?</li><li>Can you write an <code>if</code> inside <code>{ }</code>? What do you use instead?</li></ul>
+</section>
+
+<section class="lesson" id="L02" data-group="Foundation">
+<h2>2. Props</h2><span class="tag">Foundation</span>
+<h3><span class="n">LEARN</span></h3>
+<ul>
+  <li><strong>Props are a component's function arguments</strong>, passed like HTML attributes: <code>&lt;Card name="Ann" /&gt;</code>.</li>
+  <li>Props are <strong>read-only</strong>. A child never changes its props. Data flows one way, <strong>parent to child</strong>.</li>
+  <li>Type them with a TypeScript <code>type</code>, destructure them, and give optional ones defaults.</li>
+  <li><code>children</code> is a special prop: whatever you put between the tags. It's how you build wrapper components such as <code>&lt;Card&gt;...&lt;/Card&gt;</code>.</li>
+</ul>
+<script type="text/plain" class="code">type ParticipantCardProps = {
+  name: string;
+  ndisNumber: string;
+  budget: number;
+  isActive?: boolean;          // optional
+};
+
+function ParticipantCard({ name, ndisNumber, budget, isActive = true }: ParticipantCardProps) {
+  const money = budget.toLocaleString('en-AU', { style: 'currency', currency: 'AUD' });
+  return (
+    <article>
+      <h2>{name}</h2>
+      <p>NDIS #{ndisNumber} · Budget {money} · {isActive ? 'Active' : 'Inactive'}</p>
+    </article>
+  );
+}
+
+function Card({ children }: { children: React.ReactNode }) {
+  return <div style={{ border: '1px solid #ccc', padding: 12 }}>{children}</div>;
+}
+
+// usage
+<Card>
+  <ParticipantCard name="Ann Lee" ndisNumber="430000001" budget={52000} />
+</Card></script>
+<h3><span class="n">BUILD</span> in <code>lessons/L02.tsx</code></h3>
+<ol>
+  <li>Make <code>ParticipantCard</code> take typed props. Render 3 cards with different data.</li>
+  <li>Put the data in an array of objects and render one card per element. You'll do this properly in lesson 6; just try <code>.map</code> for now.</li>
+  <li>Build a <code>Card</code> wrapper that uses <code>children</code>.</li>
+</ol>
+<h3><span class="n">BREAK IT</span></h3>
+<div class="break">Inside the child, write <code>props.name = 'X'</code> (use <code>(props: ParticipantCardProps)</code> to try it). React freezes props in dev, so you get a TypeError. Then pass <code>budget="lots"</code> and read the TypeScript error.</div>
+<h3><span class="n">REVIEW DRILL</span></h3>
+<script type="text/plain" class="code">function Budget(props: any) {
+  props.amount = props.amount * 1.1;
+  return <p>Remaining: {props.amount}</p>;
+}</script>
+<details><summary>Answers</summary><ul>
+  <li><code>any</code> throws away type safety. Define a props type such as <code>{ amount: number }</code>.</li>
+  <li>It mutates props, which breaks one-way data flow and throws in dev because props are frozen. Compute a new value instead: <code>const withGst = amount * 1.1</code>.</li>
+  <li>The magic number <code>1.1</code> should be a named constant (<code>GST_RATE</code>).</li>
+  <li>Money is shown unformatted. Use <code>toLocaleString('en-AU', {style:'currency', currency:'AUD'})</code>.</li>
+</ul></details>
+<h3><span class="n">CHECK</span></h3>
+<ul><li>Which direction does data flow?</li><li>What is <code>children</code>?</li><li>How does a child tell its parent something? (Hint: the parent passes a function as a prop. That's lesson 5.)</li></ul>
+</section>
+
+<section class="lesson" id="L03" data-group="Foundation">
+<h2>3. State with <code>useState</code></h2><span class="tag">Foundation</span>
+<h3><span class="n">LEARN</span></h3>
+<ul>
+  <li>A normal <code>let</code> variable <strong>resets on every render</strong>, and changing it <strong>doesn't update the screen</strong>.</li>
+  <li><code>const [value, setValue] = useState(initial)</code> gives you a value that React remembers between renders, plus a setter.</li>
+  <li>Calling the setter <strong>asks React to re-render</strong>. It doesn't change <code>value</code> right away: inside the current render, <code>value</code> is a fixed <strong>snapshot</strong>.</li>
+  <li>When the new value depends on the old one, use the <strong>updater function</strong>: <code>setCount(c =&gt; c + 1)</code>.</li>
+  <li>Node analogy: a render isn't a long-lived object. It's a fresh function call each time, and React hands you the stored state.</li>
+</ul>
+<script type="text/plain" class="code">import { useState } from 'react';
+
+export default function L03() {
+  const [count, setCount] = useState(0);
+  return (
+    <div>
+      <p>Count: {count}</p>
+      <button onClick={() => setCount(c => c + 1)}>+1</button>
+      <button onClick={() => setCount(0)}>Reset</button>
+    </div>
+  );
+}</script>
+<h3><span class="n">BUILD</span></h3>
+<ol>
+  <li>A counter with +1, -1 and Reset. Stop it going below 0.</li>
+  <li>A "Show details" button that toggles a boolean and shows or hides a paragraph.</li>
+  <li>A text input whose value is echoed below it (<code>onChange={e =&gt; setText(e.target.value)}</code>).</li>
+</ol>
+<h3><span class="n">BREAK IT</span></h3>
+<div class="break">
+1) Use <code>let count = 0; count++</code> instead of state. The screen never updates.<br>
+2) In one click handler call <code>setCount(count + 1)</code> three times. It only goes up by 1. Change it to <code>setCount(c =&gt; c + 1)</code> three times and it goes up by 3. <strong>Understand why.</strong><br>
+3) <code>console.log(count)</code> right after <code>setCount</code> prints the old value.</div>
+<h3><span class="n">REVIEW DRILL</span></h3>
+<script type="text/plain" class="code">function Counter() {
+  let clicks = 0;
+  const [total, setTotal] = useState(0);
+
+  function handleClick() {
+    clicks++;
+    setTotal(total + 1);
+    setTotal(total + 1);
+    console.log(total);
+  }
+
+  return <button onClick={handleClick()}>Clicked {clicks} / {total}</button>;
+}</script>
+<details><summary>Answers</summary><ul>
+  <li><code>onClick={handleClick()}</code> <strong>calls</strong> the function during render. That calls setState during render, which re-renders and calls it again: an infinite loop ("Too many re-renders"). Write <code>onClick={handleClick}</code>.</li>
+  <li><code>clicks</code> is a local variable, so it resets every render and always shows 0. Make it state, or drop it.</li>
+  <li>Calling <code>setTotal(total + 1)</code> twice adds only 1 because both use the same snapshot. Use <code>setTotal(t =&gt; t + 1)</code>.</li>
+  <li><code>console.log(total)</code> logs the old value, because state updates on the next render.</li>
+</ul></details>
+<h3><span class="n">CHECK</span></h3>
+<ul><li>Why doesn't a <code>let</code> variable work?</li><li>What is a "snapshot"?</li><li>When must you use <code>setX(prev =&gt; ...)</code>?</li></ul>
+</section>
+
+<section class="lesson" id="L04" data-group="Foundation">
+<h2>4. Updating arrays and objects (immutability)</h2><span class="tag">Foundation · VERY common interview bug</span>
+<h3><span class="n">LEARN</span></h3>
+<ul>
+  <li>React decides whether to re-render by checking <strong>whether the reference changed</strong> (<code>Object.is</code>). If you mutate an array and set the <em>same</em> array, React sees no change.</li>
+  <li><strong>Always create a new array or object:</strong></li>
+</ul>
+<script type="text/plain" class="code">// ADD
+setItems([...items, newItem]);
+// REMOVE
+setItems(items.filter(i => i.id !== id));
+// UPDATE ONE
+setItems(items.map(i => i.id === id ? { ...i, done: !i.done } : i));
+// UPDATE OBJECT FIELD
+setForm({ ...form, name: 'Ann' });
+// NESTED
+setUser({ ...user, address: { ...user.address, postcode: '2010' } });
+// SORT: sort() mutates! copy first
+setItems(items.toSorted((a, b) => a.name.localeCompare(b.name)));   // or [...items].sort(...)
+
+// ❌ mutating methods to watch for in reviews:
+// push, pop, splice, shift, unshift, sort, reverse, obj.x = y, arr[i] = y</script>
+<h3><span class="n">BUILD</span></h3>
+<ol>
+  <li>Make a state array of supports: <code>{ id: number; service: string; booked: boolean }[]</code>.</li>
+  <li>Add a button (new item with <code>id: Date.now()</code>), a remove button per row, a "booked" toggle per row and a "Sort A–Z" button.</li>
+</ol>
+<h3><span class="n">BREAK IT</span></h3>
+<div class="break">Write <code>items.push(x); setItems(items)</code>. Nothing appears. Then <code>item.booked = true; setItems(items)</code>. Same thing. This is the #1 bug interviewers plant.</div>
+<h3><span class="n">REVIEW DRILL</span></h3>
+<script type="text/plain" class="code">function Bookings() {
+  const [bookings, setBookings] = useState([
+    { id: 1, service: 'Physio', done: false },
+  ]);
+
+  function complete(id: number) {
+    const b = bookings.find(b => b.id === id)!;
+    b.done = true;
+    setBookings(bookings);
+  }
+
+  function sortByService() {
+    setBookings(bookings.sort((a, b) => a.service.localeCompare(b.service)));
+  }
+  // ...render
+}</script>
+<details><summary>Answers</summary><ul>
+  <li><code>complete</code> mutates the object and sets the same array reference, so there's no re-render. Fix: <code>setBookings(prev =&gt; prev.map(b =&gt; b.id === id ? {...b, done: true} : b))</code>.</li>
+  <li><code>sort()</code> sorts in place and returns the same reference, so there's no re-render, and it mutates state. Use <code>toSorted</code> or <code>[...bookings].sort</code>.</li>
+  <li>The non-null assertion <code>!</code> hides the case where the item isn't found. Handle it instead.</li>
+  <li>Use functional updates (<code>prev =&gt;</code>) so you never work from a stale array.</li>
+</ul></details>
+<h3><span class="n">CHECK</span></h3>
+<ul><li>Why doesn't <code>push</code> plus set trigger a re-render?</li><li>Write the update-one-item pattern from memory.</li><li>Name 4 mutating array methods.</li></ul>
+</section>
+
+<section class="lesson" id="L05" data-group="Foundation">
+<h2>5. Events</h2><span class="tag">Foundation</span>
+<h3><span class="n">LEARN</span></h3>
+<ul>
+  <li>Pass a <strong>function</strong>, not a function call: <code>onClick={handleClick}</code> ✅, <code>onClick={handleClick()}</code> ❌.</li>
+  <li>To pass arguments, wrap it: <code>onClick={() =&gt; remove(item.id)}</code>.</li>
+  <li>For forms, use <code>onSubmit</code> on the <code>&lt;form&gt;</code> plus <code>e.preventDefault()</code>. Otherwise the browser reloads the page.</li>
+  <li>Event types in TypeScript: <code>React.ChangeEvent&lt;HTMLInputElement&gt;</code>, <code>React.FormEvent&lt;HTMLFormElement&gt;</code>, <code>React.MouseEvent&lt;HTMLButtonElement&gt;</code>.</li>
+  <li><strong>Child to parent communication:</strong> the parent passes a callback prop (<code>onDelete</code>), and the child calls it. Naming convention: the prop is <code>onX</code> and the handler is <code>handleX</code>.</li>
+</ul>
+<script type="text/plain" class="code">type RowProps = { id: number; name: string; onDelete: (id: number) => void };
+
+function Row({ id, name, onDelete }: RowProps) {
+  return (
+    <li>
+      {name} <button type="button" onClick={() => onDelete(id)}>Delete</button>
+    </li>
+  );
+}
+
+function SearchForm({ onSearch }: { onSearch: (q: string) => void }) {
+  const [q, setQ] = useState('');
+  function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    onSearch(q);
+  }
+  return (
+    <form onSubmit={handleSubmit}>
+      <label htmlFor="q">Search</label>
+      <input id="q" value={q} onChange={e => setQ(e.target.value)} />
+      <button type="submit">Go</button>
+    </form>
+  );
+}</script>
+<h3><span class="n">BUILD</span></h3>
+<ol><li>Parent holds a list. Child <code>Row</code> gets an <code>onDelete</code> prop. Clicking Delete removes the row.</li><li>Build a search form that calls <code>onSearch</code> and shows "You searched: X" in the parent.</li></ol>
+<h3><span class="n">BREAK IT</span></h3>
+<div class="break">Remove <code>e.preventDefault()</code>: the page reloads and state is lost. Write <code>onClick={onDelete(id)}</code>: every row deletes itself on the first render, or you get an infinite loop.</div>
+<h3><span class="n">REVIEW DRILL</span></h3>
+<script type="text/plain" class="code">function DeleteList({ items, setItems }) {
+  return (
+    <ul>
+      {items.map(item => (
+        <li onClick={setItems(items.filter(i => i.id !== item.id))}>
+          {item.name}
+        </li>
+      ))}
+    </ul>
+  );
+}</script>
+<details><summary>Answers</summary><ul>
+  <li><code>onClick={setItems(...)}</code> runs during render, causing an infinite re-render loop. Use <code>onClick={() =&gt; ...}</code>.</li>
+  <li>A clickable <code>&lt;li&gt;</code> can't be reached by keyboard or screen reader. Use a <code>&lt;button&gt;</code> with a clear label ("Delete Ann").</li>
+  <li>The list is missing a <code>key</code>.</li>
+  <li>The props are untyped.</li>
+  <li>Passing <code>setItems</code> leaks the parent's internals. Pass <code>onDelete(id)</code> instead. Deleting on a single click with no confirmation or undo is also a UX risk.</li>
+</ul></details>
+<h3><span class="n">CHECK</span></h3>
+<ul><li>How does a child send data up?</li><li>Why <code>preventDefault</code>?</li><li>What's the difference between <code>onClick={f}</code> and <code>onClick={f()}</code>?</li></ul>
+</section>
+
+<section class="lesson" id="L06" data-group="Foundation">
+<h2>6. Lists and <code>key</code></h2><span class="tag">Foundation · common interview bug</span>
+<h3><span class="n">LEARN</span></h3>
+<ul>
+  <li>Render a list with <code>array.map(item =&gt; &lt;Row key={item.id} ... /&gt;)</code>.</li>
+  <li><code>key</code> tells React <strong>which item is which</strong> between renders. It must be <strong>stable and unique</strong> among siblings. Use an id from the data.</li>
+  <li><code>key={index}</code> breaks when items are inserted, deleted or reordered. State such as input text or a checkbox <strong>stays with the wrong row</strong>.</li>
+  <li><code>key={Math.random()}</code> gives a new key every render, so every row is rebuilt each time. It's slow and loses focus and input state.</li>
+  <li>Trick: changing a component's <code>key</code> <strong>resets</strong> it. For example, <code>&lt;Form key={participantId} /&gt;</code> clears the form when you switch participant.</li>
+</ul>
+<h3><span class="n">BUILD</span>: see the bug with your own eyes</h3>
+<ol>
+  <li>Render a list of 3 participants. Each row has <code>{p.name}</code> plus an <strong>uncontrolled</strong> <code>&lt;input placeholder="note"/&gt;</code>.</li>
+  <li>Add a button "Add to top" that runs <code>setList([newP, ...list])</code>.</li>
+  <li>Use <code>key={index}</code>, type notes in the rows, then click Add to top. The notes now sit next to the <strong>wrong</strong> person.</li>
+  <li>Change it to <code>key={p.id}</code> and repeat. Fixed.</li>
+</ol>
+<h3><span class="n">REVIEW DRILL</span></h3>
+<script type="text/plain" class="code">{participants.map((p, i) => (
+  <ParticipantRow key={i} participant={p} />
+))}
+
+{notes.map(n => <Note key={Math.random()} text={n.text} />)}
+
+{tags.map(t => <span>{t}</span>)}</script>
+<details><summary>Answers</summary><ul>
+  <li>The index key breaks row state when the list is sorted or filtered or a row is added or deleted. Use <code>p.id</code>.</li>
+  <li><code>Math.random()</code> remounts every row on every render. Use <code>n.id</code>.</li>
+  <li><code>tags</code> has no key at all, which triggers a console warning. If the tags are unique strings, <code>key={t}</code> is fine.</li>
+</ul></details>
+<h3><span class="n">CHECK</span></h3>
+<ul><li>When is an index key acceptable? (Only for a static list that never reorders and has no state in its rows.)</li><li>What happens when you change a component's key?</li></ul>
+</section>
+
+<section class="lesson" id="L07" data-group="Foundation">
+<h2>7. Conditional rendering</h2><span class="tag">Foundation</span>
+<h3><span class="n">LEARN</span></h3>
+<script type="text/plain" class="code">// early return
+if (status === 'loading') return <p>Loading…</p>;
+if (status === 'error')   return <p role="alert">Something went wrong</p>;
+if (items.length === 0)   return <p>No bookings yet.</p>;
+
+// ternary: either/or
+{isActive ? <Badge>Active</Badge> : <Badge>Inactive</Badge>}
+
+// && : show or nothing (the left side must be a real boolean!)
+{items.length > 0 && <List items={items} />}
+
+// ❌ TRAP: {items.length && <List/>} renders "0" on screen when empty
+// null renders nothing</script>
+<ul><li>Every data screen needs 4 states: <strong>loading, error, empty and success</strong>. Missing ones are a classic review point.</li><li>Avoid nested ternaries. Use early returns or a small helper component.</li></ul>
+<h3><span class="n">BUILD</span></h3>
+<ol><li>Make a <code>status</code> state of type <code>'loading' | 'error' | 'empty' | 'success'</code>, with 4 buttons to switch between them, and render the right UI for each.</li><li>Try the <code>0 &amp;&amp;</code> trap and watch a "0" appear.</li></ol>
+<h3><span class="n">REVIEW DRILL</span></h3>
+<script type="text/plain" class="code">function Messages({ messages, error }) {
+  return (
+    <div>
+      {messages.length && <MessageList messages={messages} />}
+      {error ? <p style={{ color: 'red' }}>{error}</p>
+             : messages.length === 0 ? <p>No messages</p> : null}
+    </div>
+  );
+}</script>
+<details><summary>Answers</summary><ul>
+  <li><code>messages.length &amp;&amp;</code> shows "0" when the list is empty. Use <code>messages.length &gt; 0 &amp;&amp;</code>.</li>
+  <li>The nested ternary is hard to read. Use early returns.</li>
+  <li>The error is shown by colour only and isn't announced to screen readers. Add <code>role="alert"</code> and a text or icon cue.</li>
+  <li>There's no loading state, and the props are untyped.</li>
+</ul></details>
+</section>
+
+<section class="lesson" id="L08" data-group="Foundation">
+<h2>8. Forms (controlled inputs)</h2><span class="tag">Foundation</span>
+<h3><span class="n">LEARN</span></h3>
+<ul>
+  <li>An input is <strong>controlled</strong> when <code>value={state}</code> and <code>onChange</code> updates that state. React state is then the single source of truth.</li>
+  <li>For a checkbox, use <code>checked</code> rather than <code>value</code>. <code>&lt;select&gt;</code> and <code>&lt;textarea&gt;</code> use <code>value</code> too.</li>
+  <li>A <code>value</code> that starts as <code>undefined</code> and later becomes a string triggers the "uncontrolled to controlled" warning. Always initialise to <code>''</code>.</li>
+  <li><code>value</code> without <code>onChange</code> gives a read-only input plus a warning.</li>
+  <li>Every input needs a <code>&lt;label htmlFor&gt;</code>. A placeholder isn't a label.</li>
+</ul>
+<script type="text/plain" class="code">type Booking = { name: string; service: string; agree: boolean };
+const empty: Booking = { name: '', service: 'physio', agree: false };
+
+export default function L08() {
+  const [form, setForm] = useState<Booking>(empty);
+  const [error, setError] = useState('');
+
+  function handleChange(e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) {
+    const { name, value, type } = e.target;
+    const v = type === 'checkbox' ? (e.target as HTMLInputElement).checked : value;
+    setForm(f => ({ ...f, [name]: v }));
+  }
+
+  function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    if (!form.name.trim()) { setError('Name is required'); return; }
+    setError('');
+    console.log('submit', form);
+    setForm(empty);
+  }
+
+  return (
+    <form onSubmit={handleSubmit} noValidate>
+      <label htmlFor="name">Participant name</label>
+      <input id="name" name="name" value={form.name} onChange={handleChange}
+             aria-invalid={!!error} aria-describedby={error ? 'name-err' : undefined} />
+      {error && <p id="name-err" role="alert">{error}</p>}
+
+      <label htmlFor="service">Service</label>
+      <select id="service" name="service" value={form.service} onChange={handleChange}>
+        <option value="physio">Physio</option>
+        <option value="ot">Occupational therapy</option>
+      </select>
+
+      <label>
+        <input type="checkbox" name="agree" checked={form.agree} onChange={handleChange} /> I agree
+      </label>
+      <button type="submit">Book</button>
+    </form>
+  );
+}</script>
+<h3><span class="n">BUILD</span></h3>
+<ol><li>Type the form above yourself. Add a date field and a notes textarea.</li><li>On submit, add the booking to a list below the form, using the immutable add from lesson 4.</li><li>Disable the button while a fake 1-second "save" runs (<code>await new Promise(r =&gt; setTimeout(r, 1000))</code>).</li></ol>
+<h3><span class="n">REVIEW DRILL</span></h3>
+<script type="text/plain" class="code">function BookingForm() {
+  const [form, setForm] = useState({});
+
+  const handleChange = (e) => {
+    form[e.target.name] = e.target.value;
+    setForm(form);
+  };
+
+  const submit = () => {
+    fetch('/api/bookings', { method: 'POST', body: form });
+  };
+
+  return (
+    <form onSubmit={submit}>
+      <input name="name" value={form.name} onChange={handleChange} placeholder="Name" />
+      <input name="email" value={form.email} />
+      <button>Submit</button>
+    </form>
+  );
+}</script>
+<details><summary>Answers (aim for 8)</summary><ul>
+  <li><code>useState({})</code> is untyped, so <code>form.name</code> is undefined and triggers the uncontrolled-to-controlled warning. Type the state and initialise with <code>''</code>.</li>
+  <li><code>handleChange</code> mutates state and sets the same reference, so nothing re-renders. Use <code>setForm(f =&gt; ({...f, [name]: value}))</code>.</li>
+  <li><code>submit</code> has no <code>e.preventDefault()</code>, so the page reloads.</li>
+  <li>The body is a raw object. It needs <code>JSON.stringify(form)</code> and a <code>Content-Type: application/json</code> header.</li>
+  <li>The fetch result isn't checked: no <code>res.ok</code> check, no try/catch and no success or error message for the user.</li>
+  <li>The email input has a <code>value</code> but no <code>onChange</code>, so it's read-only and warns.</li>
+  <li>The inputs have no labels (a placeholder isn't a label), which is an accessibility failure. Email should use <code>type="email"</code>.</li>
+  <li>There's no validation and no loading state, and nothing stops a double submit.</li>
+</ul></details>
+</section>
+
+<!-- ================= THINKING IN REACT ================= -->
+
+<section class="lesson" id="L09" data-group="Thinking in React">
+<h2>9. What a re-render is</h2><span class="tag">Thinking in React · the key idea</span>
+<h3><span class="n">LEARN</span></h3>
+<ul>
+  <li>A component re-renders when <strong>(1) its state changes</strong>, <strong>(2) its parent re-renders</strong>, or <strong>(3) a context it reads changes</strong>.</li>
+  <li><strong>Render</strong> means React calls your function. <strong>Commit</strong> means React updates only the DOM parts that changed. Re-rendering is normal and usually cheap.</li>
+  <li>The render body must be <strong>pure</strong>: no fetch calls, no changing outside variables, no <code>setState</code>. Side effects go in event handlers or <code>useEffect</code>.</li>
+  <li><code>&lt;StrictMode&gt;</code> (on in <code>main.tsx</code>) renders twice in dev on purpose, to expose impure code.</li>
+  <li>❌ <strong>Never define a component inside another component.</strong> It becomes a new component type on every render, so it's remounted and loses its state and focus.</li>
+</ul>
+<h3><span class="n">BUILD</span></h3>
+<ol>
+  <li>Create <code>Parent</code> with a text input in state, plus two children <code>A</code> and <code>B</code>. Each one calls <code>console.log('render X')</code>.</li>
+  <li>Type in the parent input. Both children log on every key press.</li>
+  <li>Move the input and its state into <code>A</code>. Now only <code>A</code> re-renders. That's "moving state down".</li>
+  <li>Define a component <em>inside</em> Parent that contains an input, and type in it. It loses focus after each letter.</li>
+</ol>
+<h3><span class="n">REVIEW DRILL</span></h3>
+<script type="text/plain" class="code">function Dashboard({ participants }) {
+  const [query, setQuery] = useState('');
+
+  function Row({ p }) {
+    return <li><input defaultValue={p.note} /> {p.name}</li>;
+  }
+
+  fetch('/api/log?view=dashboard');
+
+  const visible = participants.filter(p => p.name.includes(query));
+
+  return (
+    <>
+      <input value={query} onChange={e => setQuery(e.target.value)} />
+      <ul>{visible.map(p => <Row key={p.id} p={p} />)}</ul>
+    </>
+  );
+}</script>
+<details><summary>Answers</summary><ul>
+  <li><code>Row</code> is defined inside <code>Dashboard</code>, so it remounts on every keystroke and the note inputs lose their text. Move it out to top level.</li>
+  <li><code>fetch</code> runs in the render body, so it fires on every keystroke and twice in StrictMode. Move it to <code>useEffect(..., [])</code>.</li>
+  <li><code>visible</code> computed during render is <strong>correct</strong>. Don't put derived data in state. Saying this shows you understand the model.</li>
+  <li>The search is case-sensitive. Use <code>.toLowerCase()</code>. The search input has no label, and the props are untyped.</li>
+</ul></details>
+<h3><span class="n">CHECK</span></h3>
+<ul><li>Name the 3 causes of a re-render.</li><li>Render versus commit?</li><li>Why does StrictMode render twice?</li></ul>
+</section>
+
+<section class="lesson" id="L10" data-group="Thinking in React">
+<h2>10. Where state should live</h2><span class="tag">Thinking in React</span>
+<h3><span class="n">LEARN</span></h3>
+<ul>
+  <li><strong>Lift state up</strong>: if two siblings need the same data, move the state to their closest common parent and pass it down as props.</li>
+  <li><strong>Calculate, don't duplicate.</strong> Anything you can compute from existing state or props (counts, filtered lists, full names) is a plain <code>const</code> in render, not state.</li>
+  <li><strong>Don't copy props into state</strong> (<code>useState(props.x)</code>). It goes stale when the prop changes.</li>
+  <li>Store the <strong>id</strong> of the selected item rather than a copy of the object, then look it up: <code>const selected = items.find(i =&gt; i.id === selectedId)</code>.</li>
+</ul>
+<h3><span class="n">BUILD</span></h3>
+<ol><li>Build two siblings, <code>ParticipantList</code> and <code>DetailPanel</code>. Clicking a name in the list shows its details in the panel. Lift <code>selectedId</code> to the parent.</li><li>Show a header with "3 participants, 2 active". Calculate it; don't store it.</li></ol>
+<h3><span class="n">REVIEW DRILL</span></h3>
+<script type="text/plain" class="code">function Page({ participants }: { participants: Participant[] }) {
+  const [list, setList] = useState(participants);
+  const [selected, setSelected] = useState<Participant | null>(null);
+  const [count, setCount] = useState(participants.length);
+  const [activeList, setActiveList] = useState(participants.filter(p => p.active));
+  // ...
+}</script>
+<details><summary>Answers</summary><ul>
+  <li><code>list</code> copies a prop into state, so it goes stale when the parent sends new data. Use the prop directly.</li>
+  <li><code>count</code> and <code>activeList</code> are derived, so storing them means they can get out of sync. Compute them: <code>const activeList = participants.filter(...)</code>.</li>
+  <li><code>selected</code> stores a copy of the object, which goes stale after an edit. Store <code>selectedId</code> and look it up.</li>
+</ul></details>
+</section>
+
+<section class="lesson" id="L11" data-group="Thinking in React">
+<h2>11. Splitting components</h2><span class="tag">Thinking in React</span>
+<h3><span class="n">LEARN</span></h3>
+<ul>
+  <li>One component, one job. Warning signs: more than about 150 lines, many <code>useState</code>s, fetching plus a form plus a list plus a modal in one file.</li>
+  <li>Typical split: a <strong>page/container</strong> owns data and state, <strong>presentational</strong> components get props and render, <strong>custom hooks</strong> hold logic (lesson 16), and <strong>utils</strong> hold pure functions (formatting) that are easy to test.</li>
+  <li>Shared building blocks such as <code>Button</code>, <code>TextField</code> and <code>Alert</code> form the <strong>design system</strong>. NDIA mentions this in the JD.</li>
+  <li>Prefer <strong>composition</strong> (<code>children</code>) to passing props down many levels.</li>
+</ul>
+<h3><span class="n">BUILD</span></h3>
+<ol><li>Take your lesson 8 form and list and split them into <code>BookingPage</code> (state), <code>BookingForm</code>, <code>BookingList</code>, <code>BookingItem</code> and a <code>formatDate</code> util.</li><li>Make a reusable <code>TextField</code> component that takes <code>label</code>, <code>error</code> and the input props, and always renders a label and the error message correctly.</li></ol>
+<h3><span class="n">REVIEW DRILL</span>: what would you say?</h3>
+<script type="text/plain" class="code">export default function ParticipantPage() {
+  const [participants, setParticipants] = useState([]);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState(null);
+  const [search, setSearch] = useState('');
+  const [modalOpen, setModalOpen] = useState(false);
+  const [formName, setFormName] = useState('');
+  const [formEmail, setFormEmail] = useState('');
+  const [formErrors, setFormErrors] = useState({});
+  const [page, setPage] = useState(1);
+  // ... 280 more lines: fetch, filter, form validation, modal, table, pagination,
+  //     date formatting, currency formatting, all inline
+}</script>
+<details><summary>What a good answer sounds like</summary><ul>
+  <li>"This component has too many jobs, which makes it hard to test and review. I'd split it: a <code>useParticipants(search, page)</code> hook for fetching, <code>ParticipantTable</code> plus <code>Pagination</code> for display, <code>AddParticipantModal</code> owning its own form state, and formatting moved to tested utils."</li>
+  <li>"The form state only matters inside the modal, so I'd move it down. Then typing in the form won't re-render the table."</li>
+  <li>"I'd do it in small PRs, with tests around current behaviour first."</li>
+</ul></details>
+</section>
+
+<!-- ================= HOOKS ================= -->
+
+<section class="lesson" id="L12" data-group="Hooks">
+<h2>12. <code>useEffect</code></h2><span class="tag">Hooks · most planted bugs live here</span>
+<h3><span class="n">LEARN</span></h3>
+<ul>
+  <li>An effect <strong>syncs your component with something outside React</strong>: the network, timers, event listeners, <code>document.title</code>, WebSockets. It runs <em>after</em> the screen updates.</li>
+  <li><strong>The dependency array:</strong> <code>[]</code> runs once on mount; <code>[a, b]</code> runs when a or b changes; no array runs after <strong>every</strong> render (usually a bug).</li>
+  <li><strong>Cleanup:</strong> return a function. It runs before the next run and on unmount. Use it to clear intervals, remove listeners, abort fetches and close sockets.</li>
+  <li>In dev, StrictMode runs mount, cleanup, mount, so a missing cleanup shows up as a duplicate.</li>
+  <li>You <strong>can't</strong> write <code>useEffect(async () =&gt; ...)</code>, because the callback must return a cleanup function or nothing, not a Promise. Define an async function inside and call it.</li>
+  <li><strong>You often don't need an effect.</strong> Don't use one for derived data (compute it in render) or to respond to a click (do that in the handler).</li>
+</ul>
+<script type="text/plain" class="code">useEffect(() => {
+  document.title = 'Count: ' + count;
+}, [count]);
+
+useEffect(() => {
+  const id = setInterval(() => setNow(new Date()), 1000);
+  return () => clearInterval(id);          // cleanup
+}, []);
+
+useEffect(() => {
+  const onResize = () => setWidth(window.innerWidth);
+  window.addEventListener('resize', onResize);
+  return () => window.removeEventListener('resize', onResize);
+}, []);</script>
+<h3><span class="n">BUILD</span></h3>
+<ol><li>Show the counter value in <code>document.title</code>.</li><li>Show a live clock using setInterval with cleanup.</li><li>Display the window width, using a resize listener with cleanup.</li><li>Add a "Hide clock" toggle that unmounts the clock. Check that the interval stops by putting a console.log inside it.</li></ol>
+<h3><span class="n">BREAK IT</span></h3>
+<div class="break">Remove <code>clearInterval</code>: under StrictMode there are 2 intervals, and the log keeps going after you hide the clock. Remove the dependency array and call <code>setX</code> inside the effect: you get an infinite loop. Put an object in the deps that's created during render (<code>const opts = {}</code>): the effect runs on every render.</div>
+<h3><span class="n">REVIEW DRILL</span></h3>
+<script type="text/plain" class="code">function Clock() {
+  const [time, setTime] = useState(new Date());
+  const [ticks, setTicks] = useState(0);
+
+  useEffect(async () => {
+    setInterval(() => {
+      setTime(new Date());
+      setTicks(ticks + 1);
+    }, 1000);
+    window.addEventListener('resize', () => console.log(window.innerWidth));
+  });
+
+  return <p>{time.toLocaleTimeString()} ({ticks})</p>;
+}</script>
+<details><summary>Answers</summary><ul>
+  <li>The <code>async</code> callback returns a Promise, which React treats as a broken cleanup. Remove <code>async</code>.</li>
+  <li>With no dependency array the effect runs after every render. Each tick re-renders and adds another interval, so they grow exponentially. Add <code>[]</code>.</li>
+  <li>There's no <code>clearInterval</code> and no <code>removeEventListener</code>, so it leaks after unmount. Return a cleanup.</li>
+  <li><code>ticks + 1</code> is a stale closure. Once deps are <code>[]</code>, <code>ticks</code> stays 0 forever. Use <code>setTicks(t =&gt; t + 1)</code>.</li>
+  <li>The resize listener has nothing to do with a clock. Split it into its own effect, one effect per concern.</li>
+</ul></details>
+<h3><span class="n">CHECK</span></h3>
+<ul><li>What do <code>[]</code>, <code>[x]</code> and no array each mean?</li><li>When does cleanup run?</li><li>Give 2 cases where you shouldn't use an effect.</li></ul>
+</section>
+
+<section class="lesson" id="L13" data-group="Hooks">
+<h2>13. Fetching data</h2><span class="tag">Hooks · always in interviews</span>
+<h3><span class="n">LEARN</span></h3>
+<ul>
+  <li><code>fetch</code> <strong>doesn't throw on 404 or 500</strong>. You must check <code>res.ok</code>.</li>
+  <li>Model status as a union: <code>'idle' | 'loading' | 'error' | 'success'</code>, and handle the empty case too.</li>
+  <li><strong>Race condition:</strong> the user types "an" then "ann". If the "an" response arrives last, it overwrites the right answer. Fix it with an <code>AbortController</code> in the cleanup.</li>
+  <li>Encode user input in URLs: <code>encodeURIComponent(q)</code>.</li>
+  <li>In real apps use <strong>TanStack Query</strong>, which gives you caching, retries, deduplication and loading and error states. Mention it in the interview: "for production I'd use TanStack Query rather than hand-rolled effects."</li>
+</ul>
+<script type="text/plain" class="code">import { searchParticipants, type Participant } from '../api/participants';
+
+export default function L13() {
+  const [query, setQuery] = useState('');
+  const [data, setData] = useState<Participant[]>([]);
+  const [status, setStatus] = useState<'loading' | 'error' | 'success'>('loading');
+
+  useEffect(() => {
+    const controller = new AbortController();
+    setStatus('loading');
+    searchParticipants(query, controller.signal)
+      .then(result => { setData(result); setStatus('success'); })
+      .catch(err => {
+        if (err.name === 'AbortError') return;   // ignore cancelled requests
+        setStatus('error');
+      });
+    return () => controller.abort();            // cancel the old request
+  }, [query]);
+
+  // render: label + input, then loading / error / empty / list
+}</script>
+<p>The fake API in <code>app/src/api/participants.ts</code> has random delays of 200–1500 ms and fails about 10% of the time, so you'll see race conditions and errors for real. You can also try real <code>fetch('/participants.json')</code>, a file in <code>app/public</code>.</p>
+<h3><span class="n">BUILD</span></h3>
+<ol><li>Build the search above with a labelled input and all 4 UI states.</li><li>Remove the abort and type fast ("a", "an", "ann"): sometimes the wrong results appear.</li><li>Write a real <code>fetch('/participants.json')</code> version with a <code>res.ok</code> check, then change the URL to <code>/nope.json</code> and see the error path.</li></ol>
+<h3><span class="n">REVIEW DRILL</span> (likely in the real interview)</h3>
+<script type="text/plain" class="code">function ParticipantSearch({ query }) {
+  const [data, setData] = useState([]);
+  const [loading, setLoading] = useState(false);
+
+  useEffect(() => {
+    setLoading(true);
+    fetch('/api/participants?q=' + query)
+      .then(res => res.json())
+      .then(json => {
+        setData(json);
+        setLoading(false);
+      });
+  }, []);
+
+  if (loading) return <p>Loading...</p>;
+  return <ul>{data.map(p => <li key={p.id}>{p.name}</li>)}</ul>;
+}</script>
+<details><summary>Answers (aim for 7)</summary><ul>
+  <li>The deps are <code>[]</code> but the effect uses <code>query</code>, so a new search never runs. Use <code>[query]</code>.</li>
+  <li>There's no <code>res.ok</code> check, so a 500 error page is parsed as JSON.</li>
+  <li>There's no <code>.catch</code>, so on error the user is stuck on "Loading..." forever with no error state.</li>
+  <li>Race condition: without an AbortController, an old response can overwrite a newer one.</li>
+  <li><code>query</code> isn't URL-encoded. Use <code>encodeURIComponent</code>.</li>
+  <li>There's no empty state ("No participants found"). The loading text isn't announced, so add <code>role="status"</code>.</li>
+  <li>The props and data are untyped (<code>useState([])</code> is <code>never[]</code>). Typing <code>Participant[]</code> lets you validate the response shape.</li>
+  <li>Bonus: "In production I'd use TanStack Query, and debounce the input (lesson 16)."</li>
+</ul></details>
+</section>
+
+<section class="lesson" id="L14" data-group="Hooks">
+<h2>14. Stale closures</h2><span class="tag">Hooks · senior-level bug</span>
+<h3><span class="n">LEARN</span></h3>
+<ul>
+  <li>Every render creates new functions that <strong>capture that render's values</strong>. A timer or listener created once (deps <code>[]</code>) keeps seeing the <strong>first</strong> render's values forever.</li>
+  <li>There are three fixes: <strong>(1)</strong> a functional update <code>setX(x =&gt; x + 1)</code>, <strong>(2)</strong> correct deps so the effect re-subscribes with fresh values, <strong>(3)</strong> a <code>useRef</code> that always holds the latest value.</li>
+  <li>The <code>react-hooks/exhaustive-deps</code> lint rule catches most of these. Say in the interview: "I'd expect lint to flag this."</li>
+</ul>
+<h3><span class="n">BUILD</span></h3>
+<ol><li>Make an input plus a button "Alert in 3s" that runs <code>setTimeout(() =&gt; alert(text), 3000)</code>. Click it, then change the text quickly. The alert shows the <em>old</em> text. That's a closure snapshot, and here it's expected behaviour.</li><li>Make an interval with <code>[]</code> deps that logs <code>count</code>. Click +1 a few times. The log always says 0. Fix it each of the 3 ways above.</li></ol>
+<h3><span class="n">REVIEW DRILL</span></h3>
+<script type="text/plain" class="code">function AutoSave({ text }: { text: string }) {
+  const [saveCount, setSaveCount] = useState(0);
+
+  useEffect(() => {
+    const id = setInterval(() => {
+      saveDraft(text);
+      setSaveCount(saveCount + 1);
+    }, 5000);
+    return () => clearInterval(id);
+  }, []);
+
+  return <p>Saved {saveCount} times</p>;
+}</script>
+<details><summary>Answers</summary><ul>
+  <li><code>text</code> is stale, so it saves the <em>initial</em> text forever and the user's edits are silently lost. Fix with <code>[text]</code> deps, which restarts the timer and works like a debounce, or keep the latest text in a ref.</li>
+  <li><code>saveCount</code> is stale, so it shows 1 forever. Use <code>setSaveCount(c =&gt; c + 1)</code>.</li>
+  <li>It saves even when nothing changed. Track a "dirty" flag. There's also no error handling if the save fails.</li>
+</ul></details>
+</section>
+
+<section class="lesson" id="L15" data-group="Hooks">
+<h2>15. <code>useRef</code></h2><span class="tag">Hooks</span>
+<h3><span class="n">LEARN</span></h3>
+<ul>
+  <li><code>const ref = useRef(initial)</code> gives a box <code>{ current }</code> that <strong>persists between renders</strong>. Changing it <strong>doesn't re-render</strong>.</li>
+  <li>Use 1: <strong>DOM access</strong>, as in <code>&lt;input ref={inputRef}/&gt;</code> then <code>inputRef.current?.focus()</code>. Use it for focus management, scrolling and measuring.</li>
+  <li>Use 2: values that don't belong in the UI, such as an interval id, the latest value for a callback, or a previous value.</li>
+  <li>Don't read or write <code>ref.current</code> during render; do it in effects and handlers. If you display it, it won't update, so use state for UI values.</li>
+  <li>In React 19 you can pass <code>ref</code> to your own components as a normal prop (no <code>forwardRef</code> needed).</li>
+</ul>
+<script type="text/plain" class="code">const inputRef = useRef<HTMLInputElement>(null);
+useEffect(() => { inputRef.current?.focus(); }, []);
+<input ref={inputRef} /></script>
+<h3><span class="n">BUILD</span></h3>
+<ol><li>Focus the name input on mount and again after a successful submit (good accessibility).</li><li>Make a stopwatch with Start, Stop and Reset, storing the interval id in a ref.</li></ol>
+<h3><span class="n">REVIEW DRILL</span></h3>
+<script type="text/plain" class="code">function Search() {
+  const inputRef = useRef(null);
+  const searches = useRef(0);
+  searches.current++;
+
+  const focus = () => document.getElementById('search').focus();
+
+  return (
+    <>
+      <input id="search" ref={inputRef} />
+      <p>Searches: {searches.current}</p>
+      <button onClick={focus}>Focus</button>
+    </>
+  );
+}</script>
+<details><summary>Answers</summary><ul>
+  <li><code>getElementById</code> bypasses React and the ref already exists. If the component is used twice, the ids collide. Use <code>inputRef.current?.focus()</code>.</li>
+  <li>Mutating a ref during render is impure: StrictMode counts double, and the count is really renders, not searches.</li>
+  <li>Displaying <code>ref.current</code> doesn't update the UI. If you need it on screen, use state.</li>
+  <li>Type it as <code>useRef&lt;HTMLInputElement&gt;(null)</code>. The input has no label.</li>
+</ul></details>
+</section>
+
+<section class="lesson" id="L16" data-group="Hooks">
+<h2>16. Custom hooks</h2><span class="tag">Hooks</span>
+<h3><span class="n">LEARN</span></h3>
+<ul>
+  <li>A custom hook is just a function whose name <strong>starts with <code>use</code></strong> and that calls other hooks. It's how you reuse <em>logic</em>.</li>
+  <li>Each component that calls it gets its <strong>own</strong> state. Hooks share logic, not data.</li>
+  <li>Common examples: <code>useFetch</code>, <code>useDebounce</code>, <code>useLocalStorage</code>, <code>useToggle</code>, <code>useMediaQuery</code>.</li>
+</ul>
+<script type="text/plain" class="code">export function useDebounce<T>(value: T, delay = 300): T {
+  const [debounced, setDebounced] = useState(value);
+  useEffect(() => {
+    const id = setTimeout(() => setDebounced(value), delay);
+    return () => clearTimeout(id);
+  }, [value, delay]);
+  return debounced;
+}
+
+// usage
+const [query, setQuery] = useState('');
+const debouncedQuery = useDebounce(query, 300);
+// fetch on debouncedQuery, not query</script>
+<h3><span class="n">BUILD</span></h3>
+<ol><li>Write <code>useDebounce</code> and use it in your lesson 13 search, so there's no request until typing stops.</li><li>Extract <code>useParticipantSearch(query)</code> returning <code>{ data, status }</code> from lesson 13. The component should end up about 15 lines.</li><li>Write <code>useLocalStorage(key, initial)</code>, with try/catch around localStorage.</li></ol>
+<h3><span class="n">REVIEW DRILL</span></h3>
+<script type="text/plain" class="code">function getParticipants(url) {          // used as a hook
+  const [data, setData] = useState();
+  useEffect(() => {
+    fetch(url).then(r => r.json()).then(setData);
+  });
+  return data;
+}</script>
+<details><summary>Answers</summary><ul>
+  <li>The name doesn't start with <code>use</code>, so React and lint won't apply the hook rules. Rename it <code>useParticipants</code>.</li>
+  <li>With no deps, every <code>setData</code> re-renders, which runs the effect, which fetches again: an <strong>infinite request loop</strong>. Use <code>[url]</code>.</li>
+  <li>There's no <code>res.ok</code> check, no error or loading state and no abort, and it's untyped. Return <code>{ data, error, status }</code>.</li>
+</ul></details>
+</section>
+
+<section class="lesson" id="L17" data-group="Hooks">
+<h2>17. Rules of hooks</h2><span class="tag">Hooks</span>
+<h3><span class="n">LEARN</span></h3>
+<ul>
+  <li>React matches hooks to state <strong>by call order</strong>. So: call hooks <strong>only at the top level</strong> of a component or custom hook, the same way on every render.</li>
+  <li>❌ No hooks inside <code>if</code>, loops, after an early <code>return</code>, inside event handlers or in normal functions.</li>
+  <li>If you need a condition, put it <strong>inside</strong> the hook: <code>useEffect(() =&gt; { if (!user) return; ... }, [user])</code>.</li>
+</ul>
+<h3><span class="n">BREAK IT</span></h3>
+<div class="break">Put a <code>useState</code> after an <code>if (...) return</code> and toggle the condition: you get a "Rendered more hooks than during the previous render" error.</div>
+<h3><span class="n">REVIEW DRILL</span></h3>
+<script type="text/plain" class="code">function Profile({ user }) {
+  if (!user) return <p>Please log in</p>;
+
+  const [tab, setTab] = useState('plan');
+
+  if (tab === 'plan') {
+    useEffect(() => { document.title = 'Plan'; }, []);
+  }
+
+  function handleReset() {
+    const [x, setX] = useState(0);
+  }
+  // ...
+}</script>
+<details><summary>Answers</summary><ul>
+  <li><code>useState</code> after an early return means the hook count changes between renders, which crashes. Move all hooks above the return.</li>
+  <li>The conditional <code>useEffect</code> breaks call order. Put the condition inside: <code>useEffect(() =&gt; { if (tab === 'plan') document.title = 'Plan'; }, [tab])</code>.</li>
+  <li>A hook inside an event handler is invalid. State belongs at the top level.</li>
+</ul></details>
+</section>
+
+<!-- ================= REVIEWER ================= -->
+
+<section class="lesson" id="L18" data-group="What a reviewer checks">
+<h2>18. Context</h2><span class="tag">Reviewer level</span>
+<h3><span class="n">LEARN</span></h3>
+<ul>
+  <li>Context passes data deep <strong>without prop drilling</strong>. Good for app-wide things: the current user, theme, locale, feature flags.</li>
+  <li>Every component that reads a context <strong>re-renders when its value changes</strong>. If you pass a new object each render (<code>value={{ user, setUser }}</code>), all consumers re-render every time. Fix it with <code>useMemo</code> or split the context.</li>
+  <li>Wrap it in a custom hook that throws if used outside the provider.</li>
+  <li>It's not a replacement for server-data caching (use TanStack Query) or for complex state (consider useReducer, Zustand or Redux).</li>
+</ul>
+<script type="text/plain" class="code">type Theme = 'light' | 'dark';
+const ThemeContext = createContext<{ theme: Theme; toggle: () => void } | null>(null);
+
+export function ThemeProvider({ children }: { children: React.ReactNode }) {
+  const [theme, setTheme] = useState<Theme>('light');
+  const value = useMemo(
+    () => ({ theme, toggle: () => setTheme(t => (t === 'light' ? 'dark' : 'light')) }),
+    [theme],
+  );
+  return <ThemeContext value={value}>{children}</ThemeContext>;   // React 19 syntax
+}
+
+export function useTheme() {
+  const ctx = useContext(ThemeContext);
+  if (!ctx) throw new Error('useTheme must be used inside ThemeProvider');
+  return ctx;
+}</script>
+<h3><span class="n">BUILD</span></h3>
+<ol><li>Build the ThemeProvider above. Put a toggle button 3 levels deep and change the background colour based on <code>theme</code>.</li></ol>
+<h3><span class="n">REVIEW DRILL</span></h3>
+<script type="text/plain" class="code">const AuthContext = createContext(null);
+
+function AuthProvider({ children }) {
+  const [user, setUser] = useState(null);
+  const [theme, setTheme] = useState('light');
+  return (
+    <AuthContext.Provider value={{
+      user, setUser, theme, setTheme,
+      token: localStorage.getItem('token'),
+    }}>
+      {children}
+    </AuthContext.Provider>
+  );
+}
+
+function Avatar() {
+  const ctx = useContext(AuthContext);
+  return <img src={ctx.user.avatar} />;
+}</script>
+<details><summary>Answers</summary><ul>
+  <li>The value is a new object every render, so every consumer re-renders. Use <code>useMemo</code>.</li>
+  <li><code>theme</code> has nothing to do with auth, so theme changes re-render auth consumers. Split it into its own context.</li>
+  <li>A token in <code>localStorage</code> can be read by any XSS script. Prefer httpOnly cookies set by the backend. It's also read on every render.</li>
+  <li>The default is <code>null</code> and <code>ctx.user.avatar</code> crashes when logged out or outside the provider. Use a typed context, a <code>useAuth()</code> hook that throws, and handle a null user.</li>
+  <li>The <code>&lt;img&gt;</code> has no <code>alt</code>, which is an accessibility failure.</li>
+</ul></details>
+</section>
+
+<section class="lesson" id="L19" data-group="What a reviewer checks">
+<h2>19. Performance: <code>memo</code>, <code>useMemo</code>, <code>useCallback</code></h2><span class="tag">Reviewer level</span>
+<h3><span class="n">LEARN</span></h3>
+<ul>
+  <li><strong>Measure first</strong> with the React DevTools Profiler. Most re-renders are fine.</li>
+  <li><code>memo(Component)</code> skips a child's re-render when its props are shallow-equal.</li>
+  <li>Inline objects and functions (<code>style={{}}</code>, <code>onClick={() =&gt; ...}</code>) are <strong>new every render</strong>, which defeats <code>memo</code>. Stabilise them with <code>useMemo</code> or <code>useCallback</code>, but only when a memo child or effect deps actually need it.</li>
+  <li><code>useMemo</code> is for <strong>expensive</strong> calculations (filtering or sorting thousands of rows), not <code>a + b</code>.</li>
+  <li>Long lists (1000+ rows): use virtualisation (TanStack Virtual). Large bundles: code-split with <code>React.lazy</code> and <code>Suspense</code>.</li>
+  <li>React Compiler can memoise automatically. Mention that you're aware of it.</li>
+  <li>Good review line: "Wrapping everything in useMemo adds noise and cost. I'd only add it where the Profiler shows a problem."</li>
+</ul>
+<h3><span class="n">BUILD</span></h3>
+<ol><li>Generate 5,000 participants. Add a filter input and a slow <code>Row</code> (put a busy loop in it). Typing feels laggy.</li><li>Add <code>memo(Row)</code>, then <code>useMemo</code> for the filtered list, then <code>useCallback</code> for <code>onSelect</code>. Compare with the Profiler. Install React DevTools in Chrome.</li></ol>
+<h3><span class="n">REVIEW DRILL</span></h3>
+<script type="text/plain" class="code">const Row = memo(function Row({ p, onSelect, style }) { /* ... */ });
+
+function List({ items }) {
+  const [q, setQ] = useState('');
+  const [selected, setSelected] = useState(null);
+
+  const total = useMemo(() => items.length + 1, [items]);
+  const filtered = items
+    .filter(p => p.name.toLowerCase().includes(q.toLowerCase()))
+    .sort((a, b) => a.name.localeCompare(b.name));
+
+  return filtered.map(p => (
+    <Row p={p} onSelect={() => setSelected(p.id)} style={{ color: 'black' }} />
+  ));
+}</script>
+<details><summary>Answers</summary><ul>
+  <li>The inline <code>onSelect</code> arrow and the <code>style</code> object are new every render, so <code>memo(Row)</code> does nothing. Use <code>useCallback</code> (and pass the id), or move the style into CSS.</li>
+  <li><code>useMemo</code> around <code>items.length + 1</code> is pointless overhead.</li>
+  <li>The filter and sort, the expensive work, run on every keystroke without memoisation. Wrap them in <code>useMemo(..., [items, q])</code> and debounce <code>q</code>.</li>
+  <li>The rows have no <code>key</code>. For thousands of rows, virtualise.</li>
+</ul></details>
+</section>
+
+<section class="lesson" id="L20" data-group="What a reviewer checks">
+<h2>20. Accessibility (a11y)</h2><span class="tag">Reviewer level · NDIA's #1 priority</span>
+<h3><span class="n">LEARN</span></h3>
+<ul>
+  <li>The Australian Government standard is <strong>WCAG 2.2 AA</strong> (DTA Digital Service Standard). NDIA users have disabilities, so this is core to the job, not a nice-to-have.</li>
+  <li><strong>Semantic HTML first:</strong> <code>&lt;button&gt;</code> for actions, <code>&lt;a href&gt;</code> for navigation, <code>&lt;nav&gt;</code>/<code>&lt;main&gt;</code>/<code>&lt;h1-h6&gt;</code> in order, <code>&lt;table&gt;</code> for tables. A <code>&lt;div onClick&gt;</code> has no keyboard support, no focus and no role.</li>
+  <li><strong>Forms:</strong> every input gets a <code>&lt;label htmlFor&gt;</code>. Errors use <code>aria-invalid</code>, <code>aria-describedby</code> and <code>role="alert"</code>. Move focus to the first error on submit.</li>
+  <li><strong>Images:</strong> meaningful images get <code>alt</code> text; decorative ones get <code>alt=""</code>.</li>
+  <li><strong>Keyboard:</strong> everything works with Tab, Enter, Space and Esc. Focus must be visible, so never use <code>outline: none</code> without a replacement. Modals trap focus and return it on close (use <code>&lt;dialog&gt;</code> or a tested library).</li>
+  <li><strong>Dynamic updates:</strong> <code>aria-live="polite"</code> or <code>role="status"</code> for loading and results messages.</li>
+  <li><strong>Colour:</strong> contrast at least 4.5:1 for text. Never use colour as the only signal; add text or an icon.</li>
+  <li><strong>Tools:</strong> eslint-plugin-jsx-a11y, axe DevTools, Lighthouse, VoiceOver (Cmd+F5 on Mac), and tests that query by role (lesson 21).</li>
+</ul>
+<h3><span class="n">BUILD</span></h3>
+<ol><li>Make your booking form and list fully accessible using the rules above.</li><li>Unplug the mouse: complete a booking using only the keyboard.</li><li>Turn on VoiceOver (Cmd+F5) and listen to your form. Is every field announced properly? Is the error announced?</li><li>Install axe DevTools in Chrome, run it and fix everything it finds.</li></ol>
+<h3><span class="n">REVIEW DRILL</span> (aim for 10)</h3>
+<script type="text/plain" class="code">function ContactForm({ onSubmit }) {
+  return (
+    <div className="form">
+      <img src="/ndis-logo.png" />
+      <div className="title">Contact us</div>
+      <input placeholder="NDIS number" />
+      <span style={{ color: 'red' }}>Invalid</span>
+      <div className="btn" onClick={onSubmit}>Submit</div>
+      <a onClick={() => history.back()}>Back</a>
+    </div>
+  );
+}
+/* CSS: *:focus { outline: none; }   .btn { color: #aaa; background: #fff; } */</script>
+<details><summary>Answers</summary><ul>
+  <li>The <code>img</code> has no <code>alt</code>. Use <code>alt="NDIS"</code>, or <code>alt=""</code> if it's decorative.</li>
+  <li>The title is a <code>div</code>. Use a heading (<code>&lt;h1&gt;</code>/<code>&lt;h2&gt;</code>) so screen-reader users can navigate.</li>
+  <li>The input has no label (a placeholder isn't a label and disappears while typing). Add <code>&lt;label htmlFor&gt;</code>.</li>
+  <li>The error is colour only, isn't linked to the input and isn't announced. Use <code>aria-invalid</code>, <code>aria-describedby</code>, <code>role="alert"</code> and helpful text ("NDIS number must be 9 digits").</li>
+  <li>The <code>div</code> button can't be tabbed to or activated with Enter or Space. Use <code>&lt;button type="submit"&gt;</code>.</li>
+  <li>There's no <code>&lt;form&gt;</code> element, so Enter doesn't submit and there's no native semantics.</li>
+  <li>The <code>&lt;a&gt;</code> has no <code>href</code>, so it isn't focusable. Use a <code>&lt;button&gt;</code> or a real link.</li>
+  <li><code>outline: none</code> leaves keyboard users unable to see focus, which fails WCAG 2.4.7. Provide a visible <code>:focus-visible</code> style.</li>
+  <li><code>#aaa</code> on white is about 2.3:1 contrast, below 4.5:1. That fails WCAG 1.4.3.</li>
+  <li>The NDIS number input has no <code>inputMode="numeric"</code> or <code>autoComplete</code>. The props are untyped.</li>
+</ul></details>
+</section>
+
+<section class="lesson" id="L21" data-group="What a reviewer checks">
+<h2>21. Testing with React Testing Library</h2><span class="tag">Reviewer level</span>
+<h3><span class="n">LEARN</span></h3>
+<ul>
+  <li>Test <strong>what the user sees and does</strong>, not internal state or class names.</li>
+  <li>Query priority: <code>getByRole</code> &gt; <code>getByLabelText</code> &gt; <code>getByText</code> &gt; <code>getByTestId</code>. Querying by role is also an <strong>accessibility check</strong>: if you can't find the button by role, a screen reader can't either.</li>
+  <li><code>userEvent</code> simulates real typing and clicking (always <code>await</code> it). <code>findBy...</code> waits for async UI.</li>
+  <li>Use <code>getBy</code> when the element must exist, <code>queryBy</code> to assert it's absent, and <code>findBy</code> for async.</li>
+</ul>
+<script type="text/plain" class="code">// app/src/lessons/L08.test.tsx      (run: npm test)
+import { render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import L08 from './L08';
+
+test('shows an error when name is empty', async () => {
+  const user = userEvent.setup();
+  render(<L08 />);
+  await user.click(screen.getByRole('button', { name: /book/i }));
+  expect(screen.getByRole('alert')).toHaveTextContent(/name is required/i);
+});
+
+test('accepts a valid name', async () => {
+  const user = userEvent.setup();
+  render(<L08 />);
+  await user.type(screen.getByLabelText(/participant name/i), 'Ann Lee');
+  await user.click(screen.getByRole('button', { name: /book/i }));
+  expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+});</script>
+<h3><span class="n">BUILD</span></h3>
+<ol><li>Run <code>npm test</code>. The example test <code>src/example.test.tsx</code> should pass.</li><li>Write the 2 tests above for your lesson 8 form. Then write one for the lesson 13 search using <code>findByText</code>.</li><li>Change your submit button to a <code>&lt;div&gt;</code> and watch <code>getByRole('button')</code> fail. Tests catch accessibility regressions.</li></ol>
+<h3><span class="n">REVIEW DRILL</span></h3>
+<script type="text/plain" class="code">test('works', () => {
+  const { container } = render(<BookingForm />);
+  container.querySelector('.submit-btn').click();
+  expect(container.querySelector('.error').innerHTML).toBe('Required');
+  expect(component.state.submitted).toBe(false);
+});</script>
+<details><summary>Answers</summary><ul>
+  <li>The vague name "works" should describe the behaviour.</li>
+  <li>Querying by class tests implementation, so it breaks on a CSS rename. Use <code>getByRole('button', {name: /submit/i})</code>.</li>
+  <li><code>.click()</code> on the DOM element skips real user events. Use <code>await userEvent.click</code>.</li>
+  <li><code>innerHTML</code> plus an exact string is brittle. Use <code>toHaveTextContent</code> with <code>getByRole('alert')</code>.</li>
+  <li>It tests internal state, which you can't do (and shouldn't) with function components. Assert what the user sees.</li>
+</ul></details>
+</section>
+
+<!-- ================= CHECKLIST ================= -->
+<section class="lesson" id="checklist" data-group="Interview">
+<h2>Code review checklist (for interview day)</h2><span class="tag">Use this as your mental script</span>
+<p><strong>Start:</strong> "Let me first restate what this component does…" Then go through the code in this order and, for each issue, say <em>what</em> it is, <em>why it matters to the user</em> and <em>the fix</em>.</p>
+<ol>
+  <li><strong>Correctness:</strong> state mutation, <code>onClick={f()}</code>, missing or wrong keys, effect deps, missing cleanup, stale closures, race conditions, hooks rules, <code>0 &amp;&amp;</code>.</li>
+  <li><strong>Data and errors:</strong> <code>res.ok</code>, catch, loading, error and empty states, double submit, URL encoding.</li>
+  <li><strong>Security and privacy:</strong> <code>dangerouslySetInnerHTML</code> (XSS), secrets in frontend code, tokens in localStorage, participant personal data in logs or console.</li>
+  <li><strong>Accessibility:</strong> semantic elements, labels, alt text, keyboard, focus, announcements, contrast, colour-only meaning.</li>
+  <li><strong>TypeScript:</strong> <code>any</code>, missing prop types, <code>!</code> assertions, unions for status.</li>
+  <li><strong>Design:</strong> component too big, duplicated or derived state, props copied into state, a component defined inside a component, prop drilling.</li>
+  <li><strong>Performance (only if relevant):</strong> expensive work in render, defeated memo, huge lists.</li>
+  <li><strong>Tests:</strong> "I'd add RTL tests for X and Y, querying by role."</li>
+</ol>
+<p><strong>Close with:</strong> "These are the ones I'd block the PR on (1, 2, 3); the rest I'd raise as suggestions."</p>
+</section>
+</main>
+</div>
+
+<script>
+// turn <script type="text/plain" class="code"> blocks into <pre><code>
+document.querySelectorAll('script.code').forEach(s => {
+  const pre = document.createElement('pre');
+  const code = document.createElement('code');
+  code.textContent = s.textContent.replace(/^\n/, '');
+  pre.appendChild(code);
+  s.replaceWith(pre);
+});
+
+// progress (stored per browser; safe if storage is blocked)
+const KEY = 'react-course-done';
+let done = {};
+try { done = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(done)); } catch (e) {} };
+
+const lessons = [...document.querySelectorAll('section.lesson')];
+const toc = document.getElementById('toc');
+let group = null, ol = null;
+lessons.forEach(sec => {
+  if (sec.dataset.group !== group) {
+    group = sec.dataset.group;
+    const h = document.createElement('h2'); h.textContent = group; toc.appendChild(h);
+    ol = document.createElement('ol'); toc.appendChild(ol);
+  }
+  const li = document.createElement('li');
+  const a = document.createElement('a');
+  a.href = '#' + sec.id;
+  a.innerHTML = '<span class="dot"></span>';
+  a.append(sec.querySelector('h2').textContent);
+  a.dataset.id = sec.id;
+  li.appendChild(a); ol.appendChild(li);
+
+  if (sec.id.startsWith('L')) {
+    const row = document.createElement('label');
+    row.className = 'done-row';
+    const cb = document.createElement('input');
+    cb.type = 'checkbox'; cb.checked = !!done[sec.id];
+    cb.addEventListener('change', () => { done[sec.id] = cb.checked; save(); render(); });
+    row.append(cb, ' I can do this without looking: done');
+    sec.appendChild(row);
+  }
+});
+function render() {
+  toc.querySelectorAll('a').forEach(a => a.classList.toggle('done', !!done[a.dataset.id]));
+  const n = Object.values(done).filter(Boolean).length;
+  document.getElementById('progress').textContent = n + ' / 21 done';
+}
+render();
+</script>
+</body>
+</html>

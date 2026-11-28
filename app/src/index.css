@@ -1,0 +1,4 @@
+:root { font-family: system-ui, sans-serif; line-height: 1.5; color-scheme: light dark; }
+body { margin: 0; }
+input, select, textarea, button { font: inherit; padding: 4px 8px; margin: 4px 0; }
+label { display: block; margin-top: 8px; }
