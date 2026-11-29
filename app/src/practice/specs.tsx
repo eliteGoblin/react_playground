@@ -5,6 +5,7 @@ import userEvent from '@testing-library/user-event';
 import type { ComponentType } from 'react';
 import { click, type Check } from './specHelpers';
 import { checks9to11 } from './specs9to11';
+import { checks12to17 } from './specs12to17';
 
 const reactWarnings = () => vi.mocked(console.error).mock.calls;
 // React logs some warnings only once per test file, so each lesson's warnings check must run first.
@@ -247,6 +248,7 @@ const checks: Record<string, Check[]> = {
     }],
   ],
   ...checks9to11,
+  ...checks12to17,
 };
 
 export function describePractice(modules: Record<string, unknown>) {

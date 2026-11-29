@@ -11,5 +11,12 @@ export const click = (name: string | RegExp) => userEvent.click(screen.getByRole
 export const renderCount = (name: string) =>
   Number(screen.getByText(new RegExp(`^\\(${name} renders:`)).querySelector('span')!.textContent);
 
-// Moves fake time forward and lets React update. Call vi.useFakeTimers() first.
-export const advance = (ms: number) => act(async () => { await vi.advanceTimersByTimeAsync(ms); });
+// Moves fake time forward. Call vi.useFakeTimers() first.
+// Inside one act(), React waits until the end to update and run effects. Small steps let a timer start an
+// effect that starts another timer, as in the browser.
+const STEP_MS = 100;
+export async function advance(ms: number) {
+  for (let left = ms; left > 0; left -= STEP_MS) {
+    await act(async () => { await vi.advanceTimersByTimeAsync(Math.min(STEP_MS, left)); });
+  }
+}
