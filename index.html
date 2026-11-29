@@ -1021,7 +1021,7 @@ function List({ items }) {
   <li>The <code>img</code> has no <code>alt</code>. Use <code>alt="NDIS"</code>, or <code>alt=""</code> if it's decorative.</li>
   <li>The title is a <code>div</code>. Use a heading (<code>&lt;h1&gt;</code>/<code>&lt;h2&gt;</code>) so screen-reader users can navigate.</li>
   <li>The input has no label (a placeholder isn't a label and disappears while typing). Add <code>&lt;label htmlFor&gt;</code>.</li>
-  <li>The error is colour only, isn't linked to the input and isn't announced. Use <code>aria-invalid</code>, <code>aria-describedby</code>, <code>role="alert"</code> and helpful text ("NDIS number must be 9 digits").</li>
+  <li>The error only says "Invalid", so it doesn't explain how to fix the problem. It isn't linked to the input or announced. Use <code>aria-invalid</code>, <code>aria-describedby</code>, <code>role="alert"</code> and helpful text ("NDIS number must be 9 digits").</li>
   <li>The <code>div</code> button can't be tabbed to or activated with Enter or Space. Use <code>&lt;button type="submit"&gt;</code>.</li>
   <li>There's no <code>&lt;form&gt;</code> element, so Enter doesn't submit and there's no native semantics.</li>
   <li>The <code>&lt;a&gt;</code> has no <code>href</code>, so it isn't focusable. Use a <code>&lt;button&gt;</code> or a real link.</li>
@@ -1040,10 +1040,11 @@ function List({ items }) {
   <li><code>userEvent</code> simulates real typing and clicking (always <code>await</code> it). <code>findBy...</code> waits for async UI.</li>
   <li>Use <code>getBy</code> when the element must exist, <code>queryBy</code> to assert it's absent, and <code>findBy</code> for async.</li>
 </ul>
-<script type="text/plain" class="code">// app/src/lessons/L08.test.tsx      (run: npm test)
+<script type="text/plain" class="code">// app/src/L08.test.tsx      (run: npm test)
+// Don't put tests in src/lessons: the app loads every lessons/L*.tsx file, and test() doesn't exist in the browser.
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import L08 from './L08';
+import L08 from './lessons/L08';
 
 test('shows an error when name is empty', async () => {
   const user = userEvent.setup();

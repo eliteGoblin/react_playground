@@ -34,7 +34,7 @@
 - [x] User worked through lesson **1** hands-on (props, conditional values before `return`); its review drill is still to do in the mixed review after lesson 4. User is now on lesson **2**
 - [x] Lessons 9–11 **built** (re-renders, where state lives, splitting components) with P09–P11; tests in `app/src/lessons9to11.test.tsx`, checks in `practice/specs9to11.tsx`. User hasn't started them; review drills not scored yet
 - [x] Lessons 12–17 **built** (hooks: useEffect, fetching, stale closures, useRef, custom hooks, rules of hooks) with P12–P17; tests in `app/src/lessons12to17.test.tsx`, checks in `practice/specs12to17.tsx`, fake `fetch` for L13/P13 in `app/src/api/providers.ts`. User hasn't started them; review drills not scored yet
-- [ ] Lessons 18–21 (context, performance, accessibility, testing)
+- [x] Lessons 18–21 **built** (context, performance, accessibility, testing) with P18–P21; tests in `app/src/lessons18to21.test.tsx`, checks in `practice/specs18to21.tsx`. **P21 is different:** the user fixes the tests in `P21.tsx`, not the form in `practice/BookingForm.tsx`. The checks run those tests on the working form, on one with new class names, and on forms with one bug each. User hasn't started them; review drills not scored yet
 - [ ] Mock interviews: 45-min code review, scored against the checklist
 
 ## Lesson file pattern (fast track)
