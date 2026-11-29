@@ -3,10 +3,11 @@
 import { createEvent, fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import type { ComponentType } from 'react';
+import { click, type Check } from './specHelpers';
+import { checks9to11 } from './specs9to11';
+import { checks12to17 } from './specs12to17';
+import { checks18to21 } from './specs18to21';
 
-type Check = [name: string, run: (Component: ComponentType) => Promise<void> | void];
-
-const click = (name: string | RegExp) => userEvent.click(screen.getByRole('button', { name }));
 const reactWarnings = () => vi.mocked(console.error).mock.calls;
 // React logs some warnings only once per test file, so each lesson's warnings check must run first.
 const noWarnings: Check = ['shows no React warnings', Component => {
@@ -247,6 +248,9 @@ const checks: Record<string, Check[]> = {
       expect(screen.getByLabelText('Email')).toHaveAttribute('type', 'email');
     }],
   ],
+  ...checks9to11,
+  ...checks12to17,
+  ...checks18to21,
 };
 
 export function describePractice(modules: Record<string, unknown>) {
@@ -255,16 +259,17 @@ export function describePractice(modules: Record<string, unknown>) {
     vi.spyOn(console, 'log').mockImplementation(() => {});
   });
   afterEach(() => {
+    vi.useRealTimers();
     vi.restoreAllMocks();
   });
 
   for (const [id, lessonChecks] of Object.entries(checks)) {
     const path = Object.keys(modules).find(p => p.endsWith(`/${id}.tsx`));
     if (!path) throw new Error(`${id}.tsx not found`);
-    const { default: Component } = modules[path] as { default: ComponentType };
+    const module = modules[path] as Record<string, unknown> & { default: ComponentType };
     describe(id, () => {
       test.each(lessonChecks)('%s', async (_name, run) => {
-        await run(Component);
+        await run(module.default, module);
       });
     });
   }

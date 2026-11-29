@@ -39,7 +39,7 @@ Screen layout: **course on the left, editor in the middle, app in the browser on
 2. Read `app/src/practice/PXX.tsx` and say each issue out loud: what's wrong, why it matters and how to fix it. Send Claude your list to score.
 3. Fix the file, then run `npm run check P02` in `app` (change the number for other lessons). Run `npx tsc -b` too.
 
-Don't open `practice/solutions/` or `practice/specs.tsx` until your review is scored. They contain the answers.
+Don't open `practice/solutions/` or any `practice/specs*.tsx` file until your review is scored. They contain the answers.
 
 ## Working with Claude in this repo
 - `check my L05`: Claude reviews your code like a senior reviewer.

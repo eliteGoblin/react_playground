@@ -677,10 +677,10 @@ useEffect(() => {
   return <p>{time.toLocaleTimeString()} ({ticks})</p>;
 }</script>
 <details><summary>Answers</summary><ul>
-  <li>The <code>async</code> callback returns a Promise, which React treats as a broken cleanup. Remove <code>async</code>.</li>
-  <li>With no dependency array the effect runs after every render. Each tick re-renders and adds another interval, so they grow exponentially. Add <code>[]</code>.</li>
+  <li>The <code>async</code> callback returns a Promise instead of a cleanup function. React logs a warning. When the effect runs again, React tries to call the Promise and crashes: "destroy is not a function". Remove <code>async</code>.</li>
+  <li>With no dependency array the effect runs after every render. Once <code>async</code> is gone, the ticks cause more renders, and each render adds another interval, so they keep adding up. Add <code>[]</code>.</li>
   <li>There's no <code>clearInterval</code> and no <code>removeEventListener</code>, so it leaks after unmount. Return a cleanup.</li>
-  <li><code>ticks + 1</code> is a stale closure. Once deps are <code>[]</code>, <code>ticks</code> stays 0 forever. Use <code>setTicks(t =&gt; t + 1)</code>.</li>
+  <li><code>ticks + 1</code> is a stale closure. Once deps are <code>[]</code>, the callback always sees <code>ticks</code> as 0, so the screen stays at 1. Use <code>setTicks(t =&gt; t + 1)</code>.</li>
   <li>The resize listener has nothing to do with a clock. Split it into its own effect, one effect per concern.</li>
 </ul></details>
 <h3><span class="n">CHECK</span></h3>
@@ -720,7 +720,7 @@ export default function L13() {
 }</script>
 <p>The fake API in <code>app/src/api/participants.ts</code> has random delays of 200–1500 ms and fails about 10% of the time, so you'll see race conditions and errors for real. You can also try real <code>fetch('/participants.json')</code>, a file in <code>app/public</code>.</p>
 <h3><span class="n">BUILD</span></h3>
-<ol><li>Build the search above with a labelled input and all 4 UI states.</li><li>Remove the abort and type fast ("a", "an", "ann"): sometimes the wrong results appear.</li><li>Write a real <code>fetch('/participants.json')</code> version with a <code>res.ok</code> check, then change the URL to <code>/nope.json</code> and see the error path.</li></ol>
+<ol><li>Build the search above with a labelled input and all 4 UI states.</li><li>Remove the abort and type fast ("a", "an", "ann"): sometimes the wrong results appear.</li><li>Write a real <code>fetch('/participants.json')</code> version with a <code>res.ok</code> check, then change the URL to <code>/nope.json</code>. You still see the error path, but not because of <code>res.ok</code>: Vite's dev server sends its HTML page with status 200, so <code>res.json()</code> fails. To see a real 500, use <code>fetchProviders('/api/providers?q=error')</code> from <code>app/src/api/providers.ts</code>.</li></ol>
 <h3><span class="n">REVIEW DRILL</span> (likely in the real interview)</h3>
 <script type="text/plain" class="code">function ParticipantSearch({ query }) {
   const [data, setData] = useState([]);
@@ -746,7 +746,7 @@ export default function L13() {
   <li>Race condition: without an AbortController, an old response can overwrite a newer one.</li>
   <li><code>query</code> isn't URL-encoded. Use <code>encodeURIComponent</code>.</li>
   <li>There's no empty state ("No participants found"). The loading text isn't announced, so add <code>role="status"</code>.</li>
-  <li>The props and data are untyped (<code>useState([])</code> is <code>never[]</code>). Typing <code>Participant[]</code> lets you validate the response shape.</li>
+  <li>The props and data are untyped (<code>useState([])</code> is <code>never[]</code>). Use <code>useState&lt;Participant[]&gt;([])</code>. Types aren't checked while the app runs, so also validate data you don't trust (for example with Zod).</li>
   <li>Bonus: "In production I'd use TanStack Query, and debounce the input (lesson 16)."</li>
 </ul></details>
 </section>
@@ -853,7 +853,7 @@ const debouncedQuery = useDebounce(query, 300);
   return data;
 }</script>
 <details><summary>Answers</summary><ul>
-  <li>The name doesn't start with <code>use</code>, so React and lint won't apply the hook rules. Rename it <code>useParticipants</code>.</li>
+  <li>The name doesn't start with <code>use</code>. Lint reports the hooks inside it, but it can't check the components that call it, so one of them could call it inside an <code>if</code>. Rename it <code>useParticipants</code>.</li>
   <li>With no deps, every <code>setData</code> re-renders, which runs the effect, which fetches again: an <strong>infinite request loop</strong>. Use <code>[url]</code>.</li>
   <li>There's no <code>res.ok</code> check, no error or loading state and no abort, and it's untyped. Return <code>{ data, error, status }</code>.</li>
 </ul></details>
@@ -868,7 +868,7 @@ const debouncedQuery = useDebounce(query, 300);
   <li>If you need a condition, put it <strong>inside</strong> the hook: <code>useEffect(() =&gt; { if (!user) return; ... }, [user])</code>.</li>
 </ul>
 <h3><span class="n">BREAK IT</span></h3>
-<div class="break">Put a <code>useState</code> after an <code>if (...) return</code> and toggle the condition: you get a "Rendered more hooks than during the previous render" error.</div>
+<div class="break">Put one <code>useState</code> above an <code>if (...) return</code> and another one below it. Start with the condition true (so it returns early), then make it false: you get a "Rendered more hooks than during the previous render" error. Start with it false and make it true: you get "Rendered fewer hooks than expected". With no hook above the return, React doesn't crash, but it's still wrong, and lint reports it.</div>
 <h3><span class="n">REVIEW DRILL</span></h3>
 <script type="text/plain" class="code">function Profile({ user }) {
   if (!user) return <p>Please log in</p>;
@@ -885,8 +885,8 @@ const debouncedQuery = useDebounce(query, 300);
   // ...
 }</script>
 <details><summary>Answers</summary><ul>
-  <li><code>useState</code> after an early return means the hook count changes between renders, which crashes. Move all hooks above the return.</li>
-  <li>The conditional <code>useEffect</code> breaks call order. Put the condition inside: <code>useEffect(() =&gt; { if (tab === 'plan') document.title = 'Plan'; }, [tab])</code>.</li>
+  <li><code>useState</code> comes after an early return, so the number of hooks changes between renders. There's no hook above the return, so React doesn't crash here, but it will as soon as someone adds one. Move all hooks above the return.</li>
+  <li>The conditional <code>useEffect</code> changes the number of hooks, so changing the tab crashes the component. Put the condition inside: <code>useEffect(() =&gt; { if (tab === 'plan') document.title = 'Plan'; }, [tab])</code>.</li>
   <li>A hook inside an event handler is invalid. State belongs at the top level.</li>
 </ul></details>
 </section>
@@ -1021,7 +1021,7 @@ function List({ items }) {
   <li>The <code>img</code> has no <code>alt</code>. Use <code>alt="NDIS"</code>, or <code>alt=""</code> if it's decorative.</li>
   <li>The title is a <code>div</code>. Use a heading (<code>&lt;h1&gt;</code>/<code>&lt;h2&gt;</code>) so screen-reader users can navigate.</li>
   <li>The input has no label (a placeholder isn't a label and disappears while typing). Add <code>&lt;label htmlFor&gt;</code>.</li>
-  <li>The error is colour only, isn't linked to the input and isn't announced. Use <code>aria-invalid</code>, <code>aria-describedby</code>, <code>role="alert"</code> and helpful text ("NDIS number must be 9 digits").</li>
+  <li>The error only says "Invalid", so it doesn't explain how to fix the problem. It isn't linked to the input or announced. Use <code>aria-invalid</code>, <code>aria-describedby</code>, <code>role="alert"</code> and helpful text ("NDIS number must be 9 digits").</li>
   <li>The <code>div</code> button can't be tabbed to or activated with Enter or Space. Use <code>&lt;button type="submit"&gt;</code>.</li>
   <li>There's no <code>&lt;form&gt;</code> element, so Enter doesn't submit and there's no native semantics.</li>
   <li>The <code>&lt;a&gt;</code> has no <code>href</code>, so it isn't focusable. Use a <code>&lt;button&gt;</code> or a real link.</li>
@@ -1040,10 +1040,11 @@ function List({ items }) {
   <li><code>userEvent</code> simulates real typing and clicking (always <code>await</code> it). <code>findBy...</code> waits for async UI.</li>
   <li>Use <code>getBy</code> when the element must exist, <code>queryBy</code> to assert it's absent, and <code>findBy</code> for async.</li>
 </ul>
-<script type="text/plain" class="code">// app/src/lessons/L08.test.tsx      (run: npm test)
+<script type="text/plain" class="code">// app/src/L08.test.tsx      (run: npm test)
+// Don't put tests in src/lessons: the app loads every lessons/L*.tsx file, and test() doesn't exist in the browser.
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import L08 from './L08';
+import L08 from './lessons/L08';
 
 test('shows an error when name is empty', async () => {
   const user = userEvent.setup();
