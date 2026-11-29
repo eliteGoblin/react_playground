@@ -7,11 +7,17 @@ function Header() {
   return <h3>NDIA Participant Portal</h3>;
 }
 
-function ParticipantCard() {
+function ParticipantCard({isActive}: {isActive?: boolean}) {
   // {...} holds any JS expression (a value). Here it's a calculation.
+  let message;
+  if (isActive) {
+    message = <strong>Active</strong>
+  } else {
+    message = <em>Inactive</em>
+  }
   return (
     <article className="card"> {/* className, not class */}
-      <strong>Ann Lee</strong> · NDIS #430000001 · plan year {new Date().getFullYear()}
+      <strong>Ann Lee</strong> · NDIS #430000001 · plan year {new Date().getFullYear()} {message}
     </article>
   );
 }
@@ -25,7 +31,7 @@ function Working() {
   return (
     <>
       <Header />
-      <ParticipantCard />
+      <ParticipantCard isActive = {true}/>
       <ParticipantCard />
       <ParticipantCard />
       <Footer />

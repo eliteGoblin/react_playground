@@ -31,6 +31,7 @@
 - [x] Course page with all 21 lessons and the checklist
 - [x] Fast-track lessons **1–4** done (Components/JSX, Props, State, Immutable updates), using the Compare toggle
 - [x] Fast-track lessons **5–8** built (Events, Lists/keys, Conditional rendering, Forms); tests in `app/src/lessons5to8.test.tsx`. review drills not scored yet
+- [x] User worked through lesson **1** hands-on (props, conditional values before `return`); its review drill is still to do in the mixed review after lesson 4. User is now on lesson **2**
 - [ ] Lessons 9–11 (re-renders, where state lives, splitting components): **next**
 - [ ] Lessons 12–17 (hooks: useEffect, fetching, stale closures, useRef, custom hooks, rules of hooks)
 - [ ] Lessons 18–21 (context, performance, accessibility, testing)
