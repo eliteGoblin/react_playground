@@ -48,9 +48,9 @@ function Working() {
 }
 
 // ❌ Untyped props, and it MUTATES them.
-function BadBudget(props: any) {
-  props.budget = props.budget * 1.1; // React freezes props in dev, so this throws
-  return <p>{props.budget}</p>;
+function BadBudget(props: {budget: number}) {
+  //props.budget = props.budget * 1.1; // React freezes props in dev, so this throws
+  return <p>{props.budget*1.1}</p>;
 }
 
 function Broken() {
