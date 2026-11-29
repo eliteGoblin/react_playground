@@ -3,10 +3,9 @@
 import { createEvent, fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import type { ComponentType } from 'react';
+import { click, type Check } from './specHelpers';
+import { checks9to11 } from './specs9to11';
 
-type Check = [name: string, run: (Component: ComponentType) => Promise<void> | void];
-
-const click = (name: string | RegExp) => userEvent.click(screen.getByRole('button', { name }));
 const reactWarnings = () => vi.mocked(console.error).mock.calls;
 // React logs some warnings only once per test file, so each lesson's warnings check must run first.
 const noWarnings: Check = ['shows no React warnings', Component => {
@@ -247,6 +246,7 @@ const checks: Record<string, Check[]> = {
       expect(screen.getByLabelText('Email')).toHaveAttribute('type', 'email');
     }],
   ],
+  ...checks9to11,
 };
 
 export function describePractice(modules: Record<string, unknown>) {
@@ -255,6 +255,7 @@ export function describePractice(modules: Record<string, unknown>) {
     vi.spyOn(console, 'log').mockImplementation(() => {});
   });
   afterEach(() => {
+    vi.useRealTimers();
     vi.restoreAllMocks();
   });
 
