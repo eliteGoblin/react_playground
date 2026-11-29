@@ -40,9 +40,18 @@
 ## Lesson file pattern (fast track)
 Each `LXX.tsx` holds a `Working` component, a `Broken` component with `// ❌` comments explaining each bug, and a default export rendering `<Compare title good bad whatToNotice />`. Keep it type-safe: use `// @ts-expect-error` where a bug is deliberately type-invalid. Add a test in `src/*.test.tsx` when it's useful.
 
+## Practice files (main interview prep, learn by fixing)
+- For each lesson: `app/src/practice/PXX.tsx` has the **same feature as its target**, with realistic bugs and no hints. The target and answer key are in `practice/solutions/PXX.tsx`, and the checks are in `practice/specs.tsx`. The app shows "your code" and the target side by side below the lesson.
+- **Flow:** the user reviews the code out loud, and Claude scores the review. The user then fixes the code and runs `npm run check PXX` in `app`, and Claude reviews the fix. **Don't give away the bugs before the review is scored, and don't fix `PXX.tsx` for the user.**
+- `npm test` runs the checks on the solutions, so it should always pass. Practice files need to pass `npx tsc -b`, so only add bugs that TypeScript doesn't report. When adding a practice file, put each bug into the solution on its own and confirm that a check catches it (type and style bugs are scored in the review).
+- **Start easy and get harder:** 1–4 easy, 5–8 medium, 9–21 harder, then mixed mock interviews. Build P09–P21 with their lessons.
+- Use common bugs from the topics in *Advanced React* (https://www.advanced-react.com/whats-inside), but write original code and never copy the book's text or code. Already used: changing state by key or position (P06, P07) and a component defined inside another (P08). Still to come: re-renders and moving state down (9–11), races and async errors (13), stale closures (14), refs and debouncing (15–16), Context re-renders (18), and broken memoization (19).
+
 ## Commands the user may type
 - "next": build the next fast-track lessons, update Progress above, push
 - "check my LXX": review their code like a senior reviewer
+- "review P0X" or a list of issues: score their review of the practice file against the answer key
+- "check my P0X": run `npm run check P0X`, then review their fix
 - "quiz me on X" / "new review drill on X" / "mock interview"
 
 ## Agent self-learning

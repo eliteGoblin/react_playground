@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { titles } from './lessons/titles';
+import { Practice } from './shared/Practice';
 
 // Loads every lessons/LXX.tsx file automatically.
 const modules = import.meta.glob<{ default: React.ComponentType }>('./lessons/L*.tsx', { eager: true });
@@ -33,6 +34,7 @@ export default function App() {
       <main style={{ padding: 16 }}>
         {/* key resets the lesson's state when you switch (lesson 6!) */}
         <current.Component key={current.id} />
+        <Practice key={`practice-${current.id}`} id={current.id} />
       </main>
     </>
   );

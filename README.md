@@ -34,6 +34,13 @@ Screen layout: **course on the left, editor in the middle, app in the browser on
 6. **Check**: answer the questions without looking. If you can, tick "done" (progress shows in the sidebar).
 7. **Commit**: `git add -A && git commit -m "L03 done" && git push`.
 
+## Practice: find and fix the bugs
+1. Pick a lesson in the app. **Practice**, below the demo, shows your code next to the working target.
+2. Read `app/src/practice/PXX.tsx` and say each issue out loud: what's wrong, why it matters and how to fix it. Send Claude your list to score.
+3. Fix the file, then run `npm run check P02` in `app` (change the number for other lessons). Run `npx tsc -b` too.
+
+Don't open `practice/solutions/` or `practice/specs.tsx` until your review is scored. They contain the answers.
+
 ## Working with Claude in this repo
 - `check my L05`: Claude reviews your code like a senior reviewer.
 - `quiz me on lessons 1-8`: rapid-fire questions.
